@@ -207,73 +207,85 @@
    "slug": "adawat-el-dahan",
    "title": "أدوات الدهان: اللي محتاجه فعلاً واللي فلوس زيادة",
    "question": "إيه الأدوات المطلوبة للدهان؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "أدوات الدهان: اللي محتاجه فعلاً واللي فلوس زيادة"
   },
   {
    "slug": "edhan-nafsak",
    "title": "إزاي تدهن أوضة بنفسك خطوة بخطوة",
    "question": "أقدر أدهن بنفسي؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "إزاي تدهن أوضة بنفسك خطوة بخطوة"
   },
   {
    "slug": "el-takhfeef",
    "title": "تخفيف الدهان بالماء: القاعدة والغلط الشائع",
    "question": "أخفف الدهان بمية قد إيه؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "تخفيف الدهان بالماء: القاعدة والغلط الشائع"
   },
   {
    "slug": "wagt-el-gafaf",
    "title": "وقت الجفاف بين الوجوه: إزاي تعرفه من غير تخمين",
    "question": "أستنى قد إيه بين الوجهين؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "وقت الجفاف بين الوجوه: إزاي تعرفه من غير تخمين"
   },
   {
    "slug": "dakhli-vs-kharegi",
    "title": "الدهان الداخلي والخارجي: الفرق اللي بيفرق",
    "question": "ينفع أستخدم الداخلي بره؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "الدهان الداخلي والخارجي: الفرق اللي بيفرق"
   },
   {
    "slug": "el-bastala-9-leter",
    "title": "البستلة ٩ لتر: إيه اللي جواها بالظبط",
    "question": "البستلة ٩ لتر وزنها كام؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "البستلة ٩ لتر: إيه اللي جواها بالظبط"
   },
   {
    "slug": "masri-wala-mustawrad",
    "title": "الدهان المصري ولا المستورد؟",
    "question": "أشتري ماركة مصرية ولا مستوردة؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "الدهان المصري ولا المستورد؟"
   },
   {
    "slug": "dahan-fo2-dahan-qadim",
    "title": "الدهان فوق دهان قديم: إمتى ينفع وإمتى لأ",
    "question": "أدهن فوق الدهان القديم على طول؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "الدهان فوق دهان قديم: إمتى ينفع وإمتى لأ"
   },
   {
    "slug": "tarteeb-el-tash6ib",
    "title": "ترتيب التشطيب: الكهرباء والسباكة والمحارة والدهان",
    "question": "إيه ترتيب التشطيبات الصح؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "ترتيب التشطيب: الكهرباء والسباكة والمحارة والدهان"
   },
   {
    "slug": "ekhtiyar-naqash",
    "title": "إزاي تختار نقاش وتتفق معاه",
    "question": "إزاي أختار نقاش كويس؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "إزاي تختار نقاش وتتفق معاه"
   },
   {
    "slug": "kol-kam-sana-dahan",
    "title": "كل كام سنة تعيد دهان الشقة؟",
    "question": "أعيد الدهان كل كام سنة؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "كل كام سنة تعيد دهان الشقة؟"
   },
   {
    "slug": "dahan-el-shababeek",
    "title": "دهان الشبابيك والأبواب الحديد والخشب",
    "question": "أدهن الأبواب والشبابيك إزاي؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "دهان الشبابيك والأبواب الحديد والخشب"
   },
   {
    "slug": "dahan-plastic-matt",
