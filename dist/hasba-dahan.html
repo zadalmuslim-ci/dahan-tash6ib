@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة كمية الدهان — كام بستلة وسيلر ومعجون تحتاج؟</title>
+<meta name="description" content="احسب كمية الدهان والسيلر والمعجون لشقتك أو لأوضة واحدة: مساحة الحوائط والسقف، عدد الوجوه، ونوع السطح، وتحويل اللترات لبستلات وجالونات.">
+<meta name="theme-color" content="#0b4c43">
+<link rel="canonical" href="https://dahan-tash6ib.pages.dev/hasba-dahan.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f6b5f'/%3E%3Ccircle cx='22' cy='22' r='8' fill='%23f2e8d7'/%3E%3Ccircle cx='42' cy='24' r='8' fill='%23cf5228'/%3E%3Ccircle cx='24' cy='43' r='8' fill='%23e8c05a'/%3E%3Ccircle cx='43' cy='44' r='8' fill='%23fbf7f0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#0f6b5f"/><circle cx="11" cy="11" r="4" fill="#f2e8d7"/><circle cx="21" cy="12" r="4" fill="#cf5228"/><circle cx="12" cy="21" r="4" fill="#e8c05a"/><circle cx="21" cy="22" r="4" fill="#fbf7f0"/></svg><span>حاسبة الدهان والتشطيب</span></a>
+    <nav class="nav-chips" aria-label="أقسام الموقع">
+      <a href="hasba-dahan.html" aria-current="page">كمية الدهان</a>
+      <a href="hasba-taklifa.html">تكلفة التشطيب</a>
+      <a href="moqarana.html">أنواع الدهان</a>
+      <a href="as-ar.html">دليل الأسعار</a>
+      <a href="khidma.html">اطلب خدمة</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker">حاسبة الكمية</span>
+    <h1>كام بستلة دهان تحتاج؟</h1>
+    <p>اختار تحسب بالشقة كلها أو بأوضة واحدة، وقول لنا حالة الحوائط وعدد الوجوه. الحاسبة هتطلعلك مساحة الدهان، واللترات المطلوبة، والبستلات والجالونات، وتقدير التكلفة.</p>
+  </section>
+
+  <form class="card" id="calc" novalidate>
+    <label>هتحسب إيه؟</label>
+    <div class="seg" role="group">
+      <label><input type="radio" name="mode" value="flat" checked><span>شقة كاملة</span></label>
+      <label><input type="radio" name="mode" value="room"><span>أوضة واحدة</span></label>
+    </div>
+
+    <div id="flatFields">
+      <label for="flatArea">مساحة الشقة (متر مربع أرضي)
+        <span class="hint">المساحة المكتوبة في العقد أو مساحة الأرضية، مش مساحة الحوائط</span>
+      </label>
+      <input type="number" id="flatArea" inputmode="decimal" value="100" min="10" max="600" step="1">
+    </div>
+
+    <div id="roomFields" hidden>
+      <div class="row">
+        <div>
+          <label for="rlen">الطول (متر)</label>
+          <input type="number" id="rlen" inputmode="decimal" value="4" min="1" max="30" step="0.1">
+        </div>
+        <div>
+          <label for="rwid">العرض (متر)</label>
+          <input type="number" id="rwid" inputmode="decimal" value="3.5" min="1" max="30" step="0.1">
+        </div>
+        <div>
+          <label for="rhgt">الارتفاع (متر)</label>
+          <input type="number" id="rhgt" inputmode="decimal" value="2.8" min="2" max="6" step="0.1">
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="hgt">ارتفاع الحوائط (متر)</label>
+        <input type="number" id="hgt" inputmode="decimal" value="2.8" min="2" max="6" step="0.1">
+      </div>
+      <div>
+        <label for="doors">عدد الأبواب</label>
+        <input type="number" id="doors" inputmode="numeric" value="0" min="0" max="40" step="1">
+      </div>
+      <div>
+        <label for="wins">عدد الشبابيك</label>
+        <input type="number" id="wins" inputmode="numeric" value="0" min="0" max="40" step="1">
+      </div>
+    </div>
+
+    <label>هتدهن إيه؟</label>
+    <div class="seg three" role="group">
+      <label><input type="radio" name="surface" value="smooth"><span>حوائط ناعمة</span></label>
+      <label><input type="radio" name="surface" value="normal" checked><span>عادية</span></label>
+      <label><input type="radio" name="surface" value="rough"><span>خشن / محبب</span></label>
+    </div>
+
+    <label>عدد الوجوه</label>
+    <div class="seg" role="group">
+      <label><input type="radio" name="coats" value="2" checked><span>وجهين (تجديد)</span></label>
+      <label><input type="radio" name="coats" value="3"><span>٣ وجوه (جديد)</span></label>
+    </div>
+
+    <label>نوع الدهان (لحساب التكلفة)</label>
+    <select id="tier">
+      <option value="econ">اقتصادي — سايبس ٢٠٠٠ / GLC ٩٠٠</option>
+      <option value="mid" selected>متوسط — سايبس ٧٠٠ / GLC داي تون</option>
+      <option value="prem">فاخر — فينوماستيك / جوتاشيلد</option>
+    </select>
+
+    <label style="display:flex;gap:10px;align-items:flex-start;font-weight:600;margin-top:18px">
+      <input type="checkbox" id="ceil" checked style="width:22px;height:22px;margin-top:3px;flex:0 0 auto">
+      <span>احسب السقف كمان <span class="hint">لو هتدهن السقف بنفس اللون</span></span>
+    </label>
+
+    <button class="btn btn-teal" type="submit" style="margin-top:18px">احسب الكمية</button>
+  </form>
+
+  <section class="card result" id="out" hidden aria-live="polite">
+    <h2>النتيجة</h2>
+    <p class="big" id="bigLiters">—</p>
+    <table>
+      <tbody>
+        <tr><th>مساحة الحوائط</th><td class="num" id="oWalls">—</td></tr>
+        <tr><th>مساحة السقف</th><td class="num" id="oCeil">—</td></tr>
+        <tr><th>إجمالي مساحة الدهان</th><td class="num" id="oTotal">—</td></tr>
+        <tr><th>دهان (بعد الوجوه)</th><td class="num" id="oPaint">—</td></tr>
+        <tr><th>سيلر (وجه واحد)</th><td class="num" id="oSeal">—</td></tr>
+        <tr><th>معجون</th><td class="num" id="oPutty">—</td></tr>
+        <tr><th>تقدير الخامات</th><td class="num" id="oCost">—</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="note"></p>
+  </section>
+
+  <section class="card">
+    <h2 class="sec" style="margin-top:0">الأرقام دي جاية منين؟</h2>
+    <ul>
+      <li><strong>مساحة الحوائط في الشقة:</strong> بنقدّرها بحوالي ضعف مساحة الأرضية، متعدّلة على ارتفاع الحوائط. الدليل المتعارف عليه إن حوائط الشقة وسقفها مع بعض بيساووا ٢.٥ لـ ٣.٥ ضعف مساحة الأرضية.</li>
+      <li><strong>معدل الفرد:</strong> البلاستيك بيفرد ١٠ إلى ١٢ متر للتر في الوجه على سطح ناعم، وبيقل لـ ٨ متر على السطح الخشن أو المحبب. السيلر بيفرد حوالي ١٠ متر للتر.</li>
+      <li><strong>المعجون:</strong> شيكارة ٢٥ كيلو تعمل في حدود ٢٥ إلى ٣٠ متر بوجهين على حوائط عادية.</li>
+      <li><strong>الأسعار:</strong> من دليل الأسعار في الموقع، مبني على أسعار السوق المصري في نوفمبر–ديسمبر ٢٠٢٦.</li>
+    </ul>
+    <p class="note">الكميات تقديرية. الفرق الحقيقي بييجي من خشونة الحوائط، ودرجة اللون (الألوان الغامقة بتحتاج وجوه أكتر)، وطريقة النقاش في التخفيف. خد الرقم وزوّد عليه ١٠٪ احتياطي قبل ما تشتري.</p>
+  </section>
+
+  <p class="note" style="margin:18px 0 0">الأرقام تقديرية وبتختلف حسب المدينة والموسم وحالة الحوائط.</p>
+
+  <section class="card">
+    <h2 class="sec" style="margin-top:0">اقرا كمان</h2>
+    <div class="grid" style="gap:10px">
+      <a class="tool-card" href="kam-dahan-lel-ghorfa.html"><strong>كم يحتاج الغرفة من دهان؟</strong></a>
+      <a class="tool-card" href="mat-wala-nos-lame3.html"><strong>مط ولا نصف لامع؟</strong></a>
+      <a class="tool-card" href="leshh-el-dahan-bey2ashar.html"><strong>ليه الدهان بيقشر؟</strong></a>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>محتاج جدول كميات جاهز لشقتك؟</h2>
+    <p>ابعت مساحات الشقة أو مقاسات الأوض، وأنا أرجّعلك جدول كامل بالبستلات والشكاير والمصنعية المتوقعة، جاهز تنزل بيه للسوق.</p>
+    <p class="price">٣٠٠ جنيه — جدول كميات وتكلفة مكتوب لشقتك، بيوصلك على واتساب خلال ٢٤ ساعة</p>
+    <a class="btn btn-accent" href="mailto:dahantash6ib@atomicmail.ai?subject=%D8%B7%D9%84%D8%A8%20%D8%AD%D8%B3%D8%A7%D8%A8%20%D9%83%D9%85%D9%8A%D8%A9%20%D9%88%D8%AA%D9%83%D9%84%D9%81%D8%A9%20%D8%AF%D9%87%D8%A7%D9%86">ابعت طلبك على الإيميل: dahantash6ib@atomicmail.ai</a>
+    <a class="btn btn-ghost" href="tel:01006950062">أو اتصل / واتساب: 01006950062</a>
+    <button class="btn btn-ghost" type="button" data-copy="01006950062">انسخ رقم فودافون كاش</button>
+    <p class="fine">الدفع فودافون كاش على <strong>01006950062</strong>، وبعد التحويل ابعت المساحات على نفس الرقم.</p>
+  </section>
+</main>
+
+<div class="sticky-cta">
+  <div class="who">اطلب حساب شقتك<b>فودافون كاش 01006950062</b></div>
+  <a class="btn btn-accent" href="khidma.html">اطلب</a>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><a href="index.html">الرئيسية</a> · <a href="hasba-taklifa.html">تكلفة التشطيب</a> · <a href="moqarana.html">أنواع الدهان</a> · <a href="as-ar.html">الأسعار</a></p>
+    <p>أرقام تقديرية للسوق المصري — ديسمبر ٢٠٢٦.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+<script>
+(function(){
+  var f = document.getElementById('calc');
+  var $ = function(id){ return document.getElementById(id); };
+  var PRICES = {
+    econ:{em:[95,120], seal:[45,65], putty:[300,420]},
+    mid:{em:[150,175], seal:[50,70], putty:[300,420]},
+    prem:{em:[245,295], seal:[55,80], putty:[300,420]}
+  };
+  var RATE = { smooth:{em:12,seal:11}, normal:{em:10,seal:10}, rough:{em:8,seal:8} };
+
+  function mode(){ return document.querySelector('input[name=mode]:checked').value; }
+  function val(id){ var v = parseFloat($(id).value); return isNaN(v) ? 0 : v; }
+  function radio(n){ return document.querySelector('input[name='+n+']:checked').value; }
+  function fmt(n, d){ if(d===undefined){ d = Math.abs(n-Math.round(n))<0.05 ? 0 : 1; } return n.toLocaleString('ar-EG',{minimumFractionDigits:d,maximumFractionDigits:d}); }
+
+  function packs(liters){
+    var left = Math.ceil(liters*10)/10, out = [];
+    [[18,'برميل ١٨ لتر'],[9,'بستلة ٩ لتر'],[3,'جالون ٣ لتر'],[1,'علبة ١ لتر']].forEach(function(p){
+      var n = Math.floor(left / p[0]);
+      if (n > 0){ out.push(n.toLocaleString('ar-EG') + ' × ' + p[1]); left -= n * p[0]; }
+    });
+    if (left > 0.001) out.push('١ × علبة ١ لتر');
+    return out.length ? out.join(' + ') : 'مش محتاج';
+  }
+
+  function calc(e){
+    if (e) e.preventDefault();
+    var h = val('hgt') || 2.8;
+    var walls = 0, ceil = 0;
+    if (mode() === 'flat'){
+      var a = val('flatArea');
+      walls = a * 2.0 * (h / 2.8);
+      ceil = a;
+    } else {
+      var L = val('rlen'), W = val('rwid'), H = val('rhgt') || h;
+      walls = 2 * (L + W) * H;
+      ceil = L * W;
+    }
+    var openings = val('doors') * 1.8 + val('wins') * 1.5;
+    walls = Math.max(0, walls - openings);
+    if (!$('ceil').checked) ceil = 0;
+    var area = walls + ceil;
+    if (area <= 0){ alert('اكتب مساحة أكبر من صفر'); return; }
+
+    var r = RATE[radio('surface')], coats = parseInt(radio('coats'),10);
+    var paintL = area * coats / r.em;
+    var sealL = area / r.seal;
+    var puttyBags = area / 27.5;
+
+    $('bigLiters').innerHTML = fmt(paintL) + ' لتر دهان <small>على ' + coats.toLocaleString('ar-EG') + ' وجوه</small>';
+    $('oWalls').textContent = fmt(walls,1) + ' م²';
+    $('oCeil').textContent = ceil ? fmt(ceil,1) + ' م²' : 'مش محسوب';
+    $('oTotal').textContent = fmt(area,1) + ' م²';
+    $('oPaint').textContent = packs(paintL);
+    $('oSeal').textContent = packs(sealL);
+    $('oPutty').textContent = fmt(Math.ceil(puttyBags)) + ' شيكارة ٢٥ كجم';
+
+    var p = PRICES[$('tier').value];
+    var lo = paintL*p.em[0] + sealL*p.seal[0] + Math.ceil(puttyBags)*p.putty[0];
+    var hi = paintL*p.em[1] + sealL*p.seal[1] + Math.ceil(puttyBags)*p.putty[1];
+    $('oCost').textContent = 'من ' + fmt(lo) + ' إلى ' + fmt(hi) + ' جنيه';
+
+    $('note').textContent = 'التقدير ده للخامات بس (دهان + سيلر + معجون) بدون مصنعية. اطرحنا ' +
+      fmt(openings,1) + ' م² أبواب وشبابيك. زوّد ١٠٪ احتياطي لو اللون غامق أو الحوائط قديمة.';
+    $('out').hidden = false;
+    $('out').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  f.addEventListener('submit', calc);
+  document.querySelectorAll('input[name=mode]').forEach(function(el){
+    el.addEventListener('change', function(){
+      var flat = mode() === 'flat';
+      $('flatFields').hidden = !flat;
+      $('roomFields').hidden = flat;
+    });
+  });
+  ['flatArea','rlen','rwid','rhgt','hgt','doors','wins','tier'].forEach(function(id){
+    $(id).addEventListener('change', function(){ if(!$('out').hidden) calc(); });
+  });
+  document.querySelectorAll('input[name=surface],input[name=coats],#ceil').forEach(function(el){
+    el.addEventListener('change', function(){ if(!$('out').hidden) calc(); });
+  });
+})();
+</script>
+</body>
+</html>

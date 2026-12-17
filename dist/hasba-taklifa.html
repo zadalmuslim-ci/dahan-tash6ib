@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة تكلفة التشطيب والدهان — خامات ومصنعية</title>
+<meta name="description" content="احسب تكلفة دهان شقتك: خامات (دهان، سيلر، معجون) + مصنعية النقاش، أقل وأعلى سعر متوقع، وتكلفة المتر، مع تفصيل كل بند.">
+<meta name="theme-color" content="#0b4c43">
+<link rel="canonical" href="https://dahan-tash6ib.pages.dev/hasba-taklifa.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f6b5f'/%3E%3Ccircle cx='22' cy='22' r='8' fill='%23f2e8d7'/%3E%3Ccircle cx='42' cy='24' r='8' fill='%23cf5228'/%3E%3Ccircle cx='24' cy='43' r='8' fill='%23e8c05a'/%3E%3Ccircle cx='43' cy='44' r='8' fill='%23fbf7f0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#0f6b5f"/><circle cx="11" cy="11" r="4" fill="#f2e8d7"/><circle cx="21" cy="12" r="4" fill="#cf5228"/><circle cx="12" cy="21" r="4" fill="#e8c05a"/><circle cx="21" cy="22" r="4" fill="#fbf7f0"/></svg><span>حاسبة الدهان والتشطيب</span></a>
+    <nav class="nav-chips" aria-label="أقسام الموقع">
+      <a href="hasba-dahan.html">كمية الدهان</a>
+      <a href="hasba-taklifa.html" aria-current="page">تكلفة التشطيب</a>
+      <a href="moqarana.html">أنواع الدهان</a>
+      <a href="as-ar.html">دليل الأسعار</a>
+      <a href="khidma.html">اطلب خدمة</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker">حاسبة التكلفة</span>
+    <h1>دهان شقتك هيتكلف كام؟</h1>
+    <p>خامات + مصنعية نقاش، على ٣ مستويات شغل. الحاسبة بتطلعلك أقل وأعلى سعر متوقع، وتكلفة المتر، وتفصيل كل بند عشان تعرف تفاوض على إيه.</p>
+  </section>
+
+  <form class="card" id="calc" novalidate>
+    <label>عندك إيه بالظبط؟</label>
+    <div class="seg" role="group">
+      <label><input type="radio" name="basis" value="flat" checked><span>مساحة الشقة</span></label>
+      <label><input type="radio" name="basis" value="surface"><span>مساحة الدهان</span></label>
+    </div>
+
+    <div id="flatBox">
+      <label for="flatArea">مساحة الشقة (متر أرضي)
+        <span class="hint">هنحوّلها لمساحة حوائط وسقف بحوالي ٣ أضعاف المساحة الأرضية</span>
+      </label>
+      <input type="number" id="flatArea" inputmode="decimal" value="100" min="10" max="800" step="1">
+    </div>
+
+    <div id="surfBox" hidden>
+      <label for="surface">مساحة الدهان (حوائط + سقف)
+        <span class="hint">لو حسبتها قبل كده من حاسبة الكمية، حطها هنا</span>
+      </label>
+      <input type="number" id="surface" inputmode="decimal" value="300" min="10" max="2000" step="1">
+    </div>
+
+    <label>مستوى الشغل</label>
+    <div class="seg" role="group" style="grid-template-columns:1fr">
+      <label><input type="radio" name="level" value="1" checked><span>تجديد دهان — الحوائط سليمة، دهان فوق دهان</span></label>
+      <label><input type="radio" name="level" value="2"><span>معجون ودهان — تجهيز كامل للحوائط</span></label>
+      <label><input type="radio" name="level" value="3"><span>تشطيب جديد — محارة جديدة أو شقة من غير دهان</span></label>
+    </div>
+
+    <label for="tier">نوع الدهان</label>
+    <select id="tier">
+      <option value="econ">اقتصادي — سايبس ٢٠٠٠ / GLC ٩٠٠</option>
+      <option value="mid" selected>متوسط — سايبس ٧٠٠ / GLC داي تون</option>
+      <option value="prem">فاخر — فينوماستيك / جوتاشيلد</option>
+    </select>
+
+    <button class="btn btn-teal" type="submit" style="margin-top:18px">احسب التكلفة</button>
+  </form>
+
+  <section class="card result" id="out" hidden aria-live="polite">
+    <h2>التكلفة المتوقعة</h2>
+    <p class="big" id="bigTotal">—</p>
+    <p style="margin:0 0 12px;color:#5b6a65" id="perMeter"></p>
+    <table>
+      <tbody>
+        <tr><th>مساحة الدهان</th><td class="num" id="oArea">—</td></tr>
+        <tr><th>دهان</th><td class="num" id="oPaint">—</td></tr>
+        <tr><th>سيلر</th><td class="num" id="oSeal">—</td></tr>
+        <tr><th>معجون</th><td class="num" id="oPutty">—</td></tr>
+        <tr><th>مصنعية النقاش</th><td class="num" id="oLabor">—</td></tr>
+        <tr><th>مستلزمات وأدوات</th><td class="num" id="oTools">—</td></tr>
+        <tr><th><strong>الإجمالي</strong></th><td class="num" id="oSum">—</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="note"></p>
+  </section>
+
+  <section class="card">
+    <h2 class="sec" style="margin-top:0">إيه اللي بيخلي السعر يطلع وينزل؟</h2>
+    <ul>
+      <li><strong>حالة الحوائط:</strong> حوائط سليمة = دهان بس. حوائط فيها تقشير أو شقوق = معجون وصنفرة، والمصنعية بتتضاعف.</li>
+      <li><strong>عدد الأوض:</strong> نفس المساحة في أوض كتير بتاخد وقت ومصنعية أكتر من مساحة مفتوحة.</li>
+      <li><strong>الألوان الغامقة:</strong> بتحتاج وجه زيادة أو بطانة بلون قريب، وده بيزود الخامات.</li>
+      <li><strong>الارتفاع:</strong> الشقق ذات الارتفاع العالي (٣ متر وأكتر) بتزود مساحة الدهان ومحتاجة سقالة.</li>
+      <li><strong>الوقت:</strong> الشغل المستعجل بيتسعّر أعلى.</li>
+    </ul>
+    <p class="note">مصنعية النقاش في الحاسبة دي مبنية على نطاقات دليل أسعار الخدمات المنزلية المصري (تجهيز بالمعجون ٤٠ إلى ٩٠ جنيه للمتر، ودهان غرفة ٦٠٠ إلى ١٥٠٠ جنيه) مع تعديل حسب مستوى الشغل. الأرقام استرشادية للسوق في ديسمبر ٢٠٢٦، والسعر الحقيقي بيتحدد بعد المعاينة.</p>
+  </section>
+
+  <p class="note" style="margin:18px 0 0">الأرقام تقديرية وبتختلف حسب المدينة والموسم وحالة الحوائط.</p>
+
+  <section class="card">
+    <h2 class="sec" style="margin-top:0">اقرا كمان</h2>
+    <div class="grid" style="gap:10px">
+      <a class="tool-card" href="taklifat-el-meter.html"><strong>تكلفة تشطيب المتر في مصر</strong></a>
+      <a class="tool-card" href="tasli7-dahan-saye2.html"><strong>إزاي تصلح دهان وحش؟</strong></a>
+      <a class="tool-card" href="kam-dahan-lel-ghorfa.html"><strong>كم يحتاج الغرفة من دهان؟</strong></a>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>عايز حد يراجع عرض النقاش قبل ما تدفع؟</h2>
+    <p>ابعت العرض اللي وصلك (بالمتر أو بالمقطوعة)، وأنا أقولك البنود اللي ناقصة، والسعر ده عادل ولا فيه مبالغة، وإيه اللي لازم يتكتب في الاتفاق قبل ما يبدأ.</p>
+    <p class="price">٣٠٠ جنيه — جدول كميات وتكلفة مكتوب لشقتك، أو مراجعة عرض النقاش بند بند</p>
+    <a class="btn btn-accent" href="mailto:dahantash6ib@atomicmail.ai?subject=%D8%B7%D9%84%D8%A8%20%D8%AD%D8%B3%D8%A7%D8%A8%20%D9%83%D9%85%D9%8A%D8%A9%20%D9%88%D8%AA%D9%83%D9%84%D9%81%D8%A9%20%D8%AF%D9%87%D8%A7%D9%86">ابعت طلبك على الإيميل: dahantash6ib@atomicmail.ai</a>
+    <a class="btn btn-ghost" href="tel:01006950062">أو اتصل / واتساب: 01006950062</a>
+    <button class="btn btn-ghost" type="button" data-copy="01006950062">انسخ رقم فودافون كاش</button>
+    <p class="fine">الدفع فودافون كاش على <strong>01006950062</strong>، وبعد التحويل ابعت تفاصيل شقتك على نفس الرقم.</p>
+  </section>
+</main>
+
+<div class="sticky-cta">
+  <div class="who">اطلب حساب شقتك<b>فودافون كاش 01006950062</b></div>
+  <a class="btn btn-accent" href="khidma.html">اطلب</a>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><a href="index.html">الرئيسية</a> · <a href="hasba-dahan.html">حاسبة الكمية</a> · <a href="moqarana.html">أنواع الدهان</a> · <a href="as-ar.html">الأسعار</a></p>
+    <p>أرقام تقديرية للسوق المصري — ديسمبر ٢٠٢٦.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var PRICES = {
+    econ:{em:[95,120], seal:[45,65], putty:[300,420]},
+    mid:{em:[150,175], seal:[50,70], putty:[300,420]},
+    prem:{em:[245,295], seal:[55,80], putty:[300,420]}
+  };
+  var LABOR = { '1':[30,55], '2':[65,110], '3':[80,140] };
+  var COATS = { '1':2, '2':2, '3':3 };
+
+  function val(id){ var v = parseFloat($(id).value); return isNaN(v)?0:v; }
+  function radio(n){ return document.querySelector('input[name='+n+']:checked').value; }
+  function fmt(n){ return Math.round(n).toLocaleString('ar-EG'); }
+
+  function calc(e){
+    if (e) e.preventDefault();
+    var area = radio('basis') === 'flat' ? val('flatArea') * 3 : val('surface');
+    if (area <= 0){ alert('اكتب مساحة أكبر من صفر'); return; }
+    var lvl = radio('level'), coats = COATS[lvl], p = PRICES[$('tier').value];
+    var needSeal = lvl !== '1', needPutty = lvl !== '1';
+
+    var paintL = area * coats / 10;
+    var sealL = needSeal ? area / 10 : 0;
+    var bags = needPutty ? Math.ceil(area / 27.5) : 0;
+
+    var mLo = paintL*p.em[0] + sealL*p.seal[0] + bags*p.putty[0];
+    var mHi = paintL*p.em[1] + sealL*p.seal[1] + bags*p.putty[1];
+    var lLo = area*LABOR[lvl][0], lHi = area*LABOR[lvl][1];
+    var tLo = (mLo+lLo)*0.03, tHi = (mHi+lHi)*0.03;
+
+    $('bigTotal').innerHTML = 'من ' + fmt(mLo+lLo+tLo) + ' إلى ' + fmt(mHi+lHi+tHi) + ' <small>جنيه</small>';
+    $('perMeter').textContent = 'يعني من ' + fmt((mLo+lLo+tLo)/area) + ' إلى ' + fmt((mHi+lHi+tHi)/area) + ' جنيه للمتر المربع من مساحة الدهان.';
+    $('oArea').textContent = fmt(area) + ' م²';
+    $('oPaint').textContent = fmt(paintL) + ' لتر (' + coats.toLocaleString('ar-EG') + ' وجوه) — من ' + fmt(paintL*p.em[0]) + ' إلى ' + fmt(paintL*p.em[1]) + ' جنيه';
+    $('oSeal').textContent = needSeal ? fmt(sealL) + ' لتر — من ' + fmt(sealL*p.seal[0]) + ' إلى ' + fmt(sealL*p.seal[1]) + ' جنيه' : 'مش داخل في المستوى ده';
+    $('oPutty').textContent = needPutty ? fmt(bags) + ' شيكارة ٢٥ كجم — من ' + fmt(bags*p.putty[0]) + ' إلى ' + fmt(bags*p.putty[1]) + ' جنيه' : 'مش داخل في المستوى ده';
+    $('oLabor').textContent = 'من ' + fmt(lLo) + ' إلى ' + fmt(lHi) + ' جنيه';
+    $('oTools').textContent = 'من ' + fmt(tLo) + ' إلى ' + fmt(tHi) + ' جنيه';
+    $('oSum').textContent = 'من ' + fmt(mLo+lLo+tLo) + ' إلى ' + fmt(mHi+lHi+tHi) + ' جنيه';
+
+    $('note').textContent = lvl === '1'
+      ? 'المستوى ده دهان فوق دهان سليم، بدون معجون أو سيلر. لو الحوائط فيها تقشير أو شقوق، اختار «معجون ودهان».'
+      : 'الأسعار تقديرية وبتتغير حسب المحافظة والمحل وحالة الحوائط. خد النطاق ده كأداة تفاوض، مش كعرض نهائي.';
+    $('out').hidden = false;
+    $('out').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  document.getElementById('calc').addEventListener('submit', calc);
+  document.querySelectorAll('input[name=basis]').forEach(function(el){
+    el.addEventListener('change', function(){
+      var flat = radio('basis') === 'flat';
+      $('flatBox').hidden = !flat;
+      $('surfBox').hidden = flat;
+    });
+  });
+  ['flatArea','surface','tier'].forEach(function(id){
+    $(id).addEventListener('change', function(){ if(!$('out').hidden) calc(); });
+  });
+  document.querySelectorAll('input[name=level]').forEach(function(el){
+    el.addEventListener('change', function(){ if(!$('out').hidden) calc(); });
+  });
+})();
+</script>
+</body>
+</html>

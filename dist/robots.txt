@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dahan-tash6ib.pages.dev/sitemap.xml
