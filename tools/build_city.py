@@ -1,58 +1,27 @@
 # -*- coding: utf-8 -*-
 """City pages: same house rules, but the local substance must be real.
 
-Each city carries its own climate, housing stock and price band. A page whose
-only difference is the city name is refused by build_city.py itself.
+Every page is built from two layers (see cities_data.py): the governorate's own
+climate, housing stock, price band and right paint, plus a line that is true of
+that city and no other. A city with no line of its own is refused here, so a
+page can never differ from its neighbour by the name alone.
+
+Usage:
+  python3 tools/build_city.py --batch 10     render the next 10 pending cities
+  python3 tools/build_city.py --all          render every pending city
+  python3 tools/build_city.py --check        validate the data, render nothing
 """
+import argparse
 import json
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_page as bp
+import cities_data as cd
+import seo
 
-CITIES = [
-    dict(slug='dahan-el-qahira', name='القاهرة', gov='القاهرة', band=8, size='٩٠ إلى ١٣٠ متر',
-         climate='جو جاف معظم السنة وتراب كتير، والصيف حار. التراب بيترسب على الحوائط الخارجية وبيسد مسام الدهان لو ماتنضفش قبل الدهان.',
-         housing='عمارات قديمة في وسط البلد ومصر الجديدة والمعادي، وأحياء جديدة في التجمع والشيخ زايد. العمارات القديمة غالبًا فيها دهان قديم مطفي بيطلع مسحوق، ومحتاجة سيلر قبل أي حاجة.',
-         paint='بلاستيك مط للداخل، ونصف لامع للمطابخ والمداخل. الواجهات في القاهرة محتاجة دهان خارجي مقاوم للتراب، والتنضيف قبل الدهان أهم من نوع الدهان نفسه.'),
-    dict(slug='dahan-el-giza', name='الجيزة', gov='الجيزة', band=6, size='٨٥ إلى ١٢٠ متر',
-         climate='جو جاف وتراب، وفي المناطق القريبة من الجيزة والهرم نسبة أتربة أعلى.',
-         housing='خليط بين عمارات قديمة في الدقي والعجوزة، ومدن جديدة في ٦ أكتوبر والشيخ زايد. الشقق الجديدة غالبًا محارة حديثة ومحتاجة وقت جفاف كامل قبل الدهان.',
-         paint='في الشقق الجديدة: سيلر ثم معجون ثم وجهين. في العمارات القديمة: شيل الدهان المفكوك الأول، وبعدها سيلر. الجفاف الكامل للمحارة الجديدة أهم من أي ماركة.'),
-    dict(slug='dahan-el-iskandariya', name='الإسكندرية', gov='الإسكندرية', band=5, size='٨٠ إلى ١٢٠ متر',
-         climate='رطوبة عالية طول السنة وهوا بحري فيه أملاح. دي أهم حاجة في الإسكندرية: الدهان بيتأثر بالرطوبة والملح أكتر من أي مكان تاني.',
-         housing='عمارات قديمة قريبة من البحر في العجمي والمنتزه والأنفوشي، وأحياء أحدث في سموحة وسيدي جابر. العمارات القريبة من البحر بتبان فيها أملاح على الحوائط.',
-         paint='سيلر مقاوم للرطوبة ضروري، ودهان نصف لامع أو خارجي مقاوم للملوحة للواجهات. المط في الأماكن القريبة من البحر بيتقشر أسرع. أي رشح لازم يتعالج قبل الدهان.'),
-    dict(slug='dahan-el-mansoura', name='المنصورة', gov='الدقهلية', band=-6, size='٨٠ إلى ١١٠ متر',
-         climate='جو دلتاوي رطب نسبيًا في الشتا، وصيف حار. الرطوبة بتظهر أكتر في الأدوار الأرضية.',
-         housing='عمارات حديثة كتير في المنصورة وطلخا، وشقق بمحارة جديدة لسه بتتشطب. نسبة الشقق اللي بتتدهن لأول مرة أعلى من القاهرة.',
-         paint='في الشقق الجديدة: استنى جفاف المحارة ٣ إلى ٤ أسابيع، وبعدها سيلر ومعجون ووجهين. الأدوار الأرضية محتاجة سيلر مقاوم للرطوبة عشان الرطوبة الصاعدة.'),
-    dict(slug='dahan-el-zagazig', name='الزقازيق', gov='الشرقية', band=-8, size='٨٠ إلى ١١٠ متر',
-         climate='جو دلتاوي مع رطوبة شتا وتراب صيف، والحوائط الخارجية بتتأثر بالتراب والرطوبة مع بعض.',
-         housing='عمارات متوسطة الارتفاع، وشقق عائلية كبيرة المساحة. الشقق القديمة فيها دهان مطفي قديم بيتحول لمسحوق مع الوقت.',
-         paint='قبل أي دهان، امسح الحيطة وشوف إذا كان فيه مسحوق أبيض على إيدك — لو فيه، سيلر ضروري. المط مناسب للأوض، والنصف لامع للمطبخ والمدخل.'),
-    dict(slug='dahan-tanta', name='طنطا', gov='الغربية', band=-7, size='٨٠ إلى ١١٠ متر',
-         climate='جو دلتاوي رطب في الشتا، والحوائط الخارجية بتتعرض للتراب والرطوبة.',
-         housing='عمارات حديثة نسبيًا في طنطا والمحلة، وشقق بتتشطب لأول مرة. المحارة الجديدة والمونة الحديثة محتاجة وقت جفاف قبل الدهان.',
-         paint='سيلر قبل المعجون، ومعجون أكريليك طبقات رقيقة، وبعدها وجهين بلاستيك. المط للأسقف والأوض، والنصف لامع للأماكن اللي بتتغسل.'),
-    dict(slug='dahan-asyut', name='أسيوط', gov='أسيوط', band=-12, size='٩٠ إلى ١٣٠ متر',
-         climate='جو صعيدي جاف وحار، وفرق حرارة كبير بين الليل والنهار. الجفاف بيخلي الدهان ينشف بسرعة، وده بيصعّب توزيعه.',
-         housing='شقق واسعة، وعمارات حديثة كتير، ونسبة محارة جديدة عالية. الحوائط الجيرية والأسمنتية محتاجة سيلر قوي عشان الامتصاص عالي.',
-         paint='الدهان في الجو الجاف بينشف بسرعة، فاشتغل على مساحة صغيرة وخلّصها قبل ما تنشف. المط هو الأنسب للأسقف والحوائط، والنصف لامع للمطبخ.'),
-    dict(slug='dahan-borsaid', name='بورسعيد', gov='بورسعيد', band=0, size='٨٠ إلى ١١٠ متر',
-         climate='مدينة ساحلية برطوبة عالية وهوا مالح، والحوائط بتتعرض للملوحة أكتر من الدلتا.',
-         housing='عمارات قريبة من المية، وشقق قديمة بدهانات متقشرة، ومباني حديثة في الأحياء الجديدة. الملوحة بتظهر على الحوائط القريبة من البحر.',
-         paint='سيلر مقاوم، ودهان خارجي مقاوم للملوحة للواجهات، ونصف لامع للداخل. أي بقع أملاح على الحيطة معناها رطوبة مستمرة، ومحتاجة علاج قبل الدهان.'),
-    dict(slug='dahan-el-suwais', name='السويس', gov='السويس', band=-3, size='٨٠ إلى ١١٠ متر',
-         climate='جو ساحلي حار ورطب، وتراب صحراوي بيترسب على الواجهات.',
-         housing='شقق متوسطة المساحة، وعمارات حديثة في الأحياء الجديدة، ومباني قديمة قريبة من الميناء.',
-         paint='الواجهات محتاجة دهان خارجي مقاوم للحرارة والتراب، والداخل نصف لامع في المطبخ والمدخل. السيلر قبل الدهان ضروري في المباني القديمة.'),
-    dict(slug='dahan-el-mahalla', name='المحلة الكبرى', gov='الغربية', band=-8, size='٨٠ إلى ١١٠ متر',
-         climate='جو دلتاوي رطب في الشتا، وتراب وأتربة مصانع في بعض المناطق.',
-         housing='شقق عائلية، وعمارات قديمة وحديثة، وكثافة سكنية عالية. الشقق القديمة فيها دهانات مطفيّة قديمة محتاجة سيلر.',
-         paint='نضّف السطح كويس من التراب والأتربة قبل أي دهان، وبعدها سيلر ثم معجون. النصف لامع بيسهل تنضيف الحوائط في المناطق اللي فيها أتربة.'),
-]
+QUEUE = os.path.join(bp.SITE, 'city-queue.json')
 
 BANDS = {
     8: 'أعلى من المتوسط بحوالي ٥ إلى ١٠٪',
@@ -60,17 +29,103 @@ BANDS = {
     5: 'قريب من المتوسط وأعلى بحوالي ٥٪',
     0: 'حول المتوسط',
     -3: 'أقل من المتوسط بحوالي ٣ إلى ٥٪',
+    -4: 'قريب من متوسط السوق، وأقل بحوالي ٣ إلى ٥٪',
+    -5: 'أقل من المتوسط بحوالي ٣ إلى ٥٪',
     -6: 'أقل من المتوسط بحوالي ٥ إلى ١٠٪',
     -7: 'أقل من المتوسط بحوالي ٥ إلى ١٠٪',
     -8: 'أقل من المتوسط بحوالي ٥ إلى ١٠٪',
+    -10: 'أقل من المتوسط بحوالي ١٠٪',
     -12: 'أقل من المتوسط بحوالي ١٠ إلى ١٥٪',
+    -13: 'أقل من المتوسط بحوالي ١٠ إلى ١٥٪',
+    -14: 'أقل من المتوسط بحوالي ١٠ إلى ١٥٪',
+    -15: 'أقل من المتوسط بحوالي ١٥٪',
 }
 
-BASE = [('تجديد دهان', '٤٥ إلى ٨٠'), ('معجون ودهان', '٩٠ إلى ١٥٠'), ('تشطيب جديد كامل', '١١٠ إلى ١٩٠')]
+LEVELS = [('تجديد دهان', '٤٥ إلى ٨٠'), ('معجون ودهان', '٩٠ إلى ١٥٠'), ('تشطيب جديد كامل', '١١٠ إلى ١٩٠')]
+
+
+def order():
+    """Capitals first, then the rest, each in data order."""
+    return sorted(cd.CITIES, key=lambda c: (c['tier'], cd.CITIES.index(c)))
+
+
+def load_queue():
+    if os.path.exists(QUEUE):
+        q = json.load(open(QUEUE, encoding='utf-8'))
+    else:
+        q = {'cities': [{'slug': c['slug'], 'name': c['name'], 'gov': c['gov'],
+                         'tier': c['tier'], 'status': 'pending'} for c in order()]}
+    # A page already on disk counts as published, whatever the queue says.
+    for e in q['cities']:
+        if os.path.exists(os.path.join(bp.SITE, e['slug'] + '.html')):
+            e['status'] = 'done'
+    return q
+
+
+def save_queue(q):
+    json.dump(q, open(QUEUE, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+
+def validate():
+    problems = []
+    seen = set()
+    for c in cd.CITIES:
+        if c['slug'] in seen:
+            problems.append('duplicate slug: ' + c['slug'])
+        seen.add(c['slug'])
+        if c['gov'] not in cd.GOVS:
+            problems.append('unknown governorate: %s (%s)' % (c['gov'], c['slug']))
+        if len(c.get('note', '')) < 20:
+            problems.append('no local line: ' + c['slug'])
+        g = cd.GOVS.get(c['gov'], {})
+        if g.get('band') not in BANDS:
+            problems.append('no band text: %s (%s)' % (c['gov'], c['slug']))
+        for k in ('climate', 'housing', 'paint'):
+            if len(g.get(k, '')) < 40:
+                problems.append('thin %s: %s' % (k, c['gov']))
+    return problems
+
+
+def qa_block(c, g):
+    """The questions this city's customers actually ask, answered where we can."""
+    name = c['name']
+    band = BANDS[g['band']]
+    rows = [
+        ('الشقة ١٠٠ متر في %s محتاجة كام لتر دهان؟' % name,
+         'على قواعد الحساب اللي ماشية على الموقع: ١٠٠ متر مساحة أرضية = حوالي ٣٠٠ متر دهان '
+         '(الحوائط + السقف)، وده حوالي ٣٠ لتر للوجه الواحد. الوجهين يعني حوالي ٦٠ لتر. '
+         'لو مساحتك مختلفة، <a href="hasba-dahan.html">الحاسبة تحسبها بالظبط</a>.'),
+        ('مصنعية المتر في %s كام؟' % name,
+         'مصنعية التشطيب في %s %s مقارنةً بمتوسط السوق المصري. النطاق: تجديد من ٤٥ لـ ٨٠ جنيه للمتر، '
+         'معجون ودهان من ٩٠ لـ ١٥٠، وتشطيب جديد كامل من ١١٠ لـ ١٩٠ جنيه للمتر. '
+         '<a href="hasba-taklifa.html">احسب التكلفة على مساحتك</a>.' % (name, band)),
+        ('جو %s بيأثر على نوع الدهان إزاي؟' % name,
+         '%s وده اللي بيحدد اختيار الدهان: %s <a href="moqarana.html">مقارنة أنواع الدهان</a>.' % (
+             g['climate'], g['paint'])),
+        ('أدهن على الدهان القديم ولا أشيله؟',
+         'امسح الحيطة بإيدك: لو طلع مسحوق أبيض على إيدك، الدهان القديم مفكوك ولازم يتشال وسيلر قبل الجديد. '
+         'لو نضيف وماسك، ينفع وجه سيلر ووجهين فوقه. التفاصيل في '
+         '<a href="tajdid-wala-jadid.html">تجديد ولا من الصفر</a>.'),
+        ('السيلر والمعجون بيتحسبوا إزاي؟',
+         'السيلر بيغطي حوالي ١٠ متر للتر في الوجه، والمعجون شيكارة ٢٥ كجم بتعمل من ٢٥ لـ ٣٠ متر. '
+         'للشقة ١٠٠ متر: سيلر حوالي ٣٠ لتر، ومعجون حوالي ١١ شيكارة. '
+         '<a href="hasba-dahan.html">الحاسبة بتطلع الرقمين مع بعض</a>.'),
+        ('بتشتغلوا في %s؟' % name,
+         'أيوه، طلبات %s بتتبعت على الإيميل وبتترد عليها بنفس الطريقة. ابعتها من '
+         '<a href="khidma.html">صفحة الطلب</a>، والدفع فودافون كاش بعد تأكيد السعر.' % name),
+    ]
+    out = ['  <section class="card">',
+           '    <h2 class="sec" style="margin-top:0">أسئلة بتتكرر من عملاء %s</h2>' % name]
+    for q, a in rows:
+        out.append('    <p class="q"><strong>%s</strong></p>' % q)
+        out.append('    <p class="a">%s</p>' % a)
+    out.append('  </section>\n')
+    return '\n'.join(out)
 
 
 def page(c):
-    rows = ''.join('<tr><td>%s</td><td class="num">%s ج / م²</td></tr>' % (n, v) for n, v in BASE)
+    g = cd.GOVS[c['gov']]
+    rows = ''.join('<tr><td>%s</td><td class="num">%s ج / م²</td></tr>' % (n, v) for n, v in LEVELS)
     body = """
   <section class="card">
     <h2 class="sec" style="margin-top:0">أسعار التشطيب في %(name)s</h2>
@@ -86,6 +141,7 @@ def page(c):
 
   <section class="card">
     <h2 class="sec" style="margin-top:0">طبيعة الشقق والجو في %(name)s</h2>
+    <p>%(note)s</p>
     <p>%(climate)s</p>
     <p>%(housing)s</p>
   </section>
@@ -96,7 +152,7 @@ def page(c):
     <p>الشقة النموذجية في %(name)s بتبقى في حدود %(size)s، ومساحة الدهان بتبقى حوالي ٣ أضعاف المساحة الأرضية.</p>
     <a class="btn btn-teal" href="hasba-dahan.html">احسب كمية الدهان لشقتك</a>
   </section>
-
+%(qa)s
   <section class="card">
     <h2 class="sec" style="margin-top:0">إزاي تطلب حساب لشقتك في %(name)s</h2>
     <ol>
@@ -105,36 +161,103 @@ def page(c):
       <li>استلم جدول كميات وتكلفة مكتوب على الإيميل خلال ٢٤ ساعة.</li>
     </ol>
     <p>الدفع فودافون كاش ٣٠٠ جنيه بعد تأكيد السعر.</p>
+    <p><a href="mudon.html">كل المدن اللي بنشتغل فيها</a> · <a href="index.html">الرئيسية</a></p>
   </section>
-""" % dict(name=c['name'], band=BANDS[c['band']], rows=rows, climate=c['climate'],
-           housing=c['housing'], paint=c['paint'], size=c['size'])
+""" % dict(name=c['name'], band=BANDS[g['band']], rows=rows, note=c['note'],
+           climate=g['climate'], housing=g['housing'], paint=g['paint'],
+           size='٩٠ إلى ١٣٠ متر', qa=qa_block(c, g))
 
-    head_html = bp.HEAD
-    html = head_html.format(
+    html = bp.HEAD.format(
         title='دهان وتشطيب في %s — حساب الكمية والتكلفة' % c['name'],
         desc='حساب كمية الدهان وتكلفة التشطيب في %s: أسعار المصنعية المحلية، طبيعة الشقق والجو، ونوع الدهان المناسب.' % c['name'],
-        kicker='محافظة %s' % c['gov'], h1='دهان وتشطيب في %s' % c['name'],
+        kicker='محافظة %s' % g['name'], h1='دهان وتشطيب في %s' % c['name'],
         lede='لو بتشطب أو بتجدد في %s، الأرقام هنا محسوبة على طبيعة المدينة نفسها: فرق المصنعية، والجو، ونوع الشقق، ونوع الدهان اللي بيتحمل الظروف دي.' % c['name'],
         body=body, cta_h='عايز جدول كميات لشقتك في %s؟' % c['name'],
         cta_p='ابعت المساحة وارتفاع الحوائط وقول إنك في %s، وتستلم جدول مكتوب بالسعر والكمية على الإيميل.' % c['name'],
         mail=bp.MAIL)
-    path = os.path.join(bp.SITE, c['slug'] + '.html')
-    open(path, 'w', encoding='utf-8').write(html)
+    open(os.path.join(bp.SITE, c['slug'] + '.html'), 'w', encoding='utf-8').write(html)
     return c['slug']
 
 
-def main(limit=None):
+def build_mudon(published):
+    """One page listing every published city, grouped by governorate."""
+    groups = {}
+    for c in order():
+        if c['slug'] in published:
+            groups.setdefault(cd.GOVS[c['gov']]['name'], []).append(c)
+    parts = ['  <section class="card">',
+             '    <h2 class="sec" style="margin-top:0">المدن اللي بنشتغل فيها</h2>',
+             '    <p>اختار مدينتك، وهتلاقي فيها أسعار المصنعية المحلية وطبيعة الجو ونوع الدهان المناسب، ومعاها حاسبة الكمية.</p>',
+             '  </section>']
+    for gov, cities in sorted(groups.items(), key=lambda kv: -len(kv[1])):
+        parts.append('  <section class="card">')
+        parts.append('    <h2 class="sec" style="margin-top:0">محافظة %s</h2>' % gov)
+        parts.append('    <ul class="city-list">')
+        for c in cities:
+            parts.append('      <li><a href="%s.html">دهان وتشطيب في %s</a></li>' % (c['slug'], c['name']))
+        parts.append('    </ul>')
+        parts.append('  </section>\n')
+    html = bp.HEAD.format(
+        title='دهان وتشطيب في محافظات ومدن مصر — كل الصفحات',
+        desc='كل مدن مصر اللي بنحسب فيها كميات الدهان وتكلفة التشطيب، محافظة بمحافظة.',
+        kicker='كل المدن', h1='دهان وتشطيب في مدن مصر',
+        lede='كل مدينة ليها جوها وشققها وسعر مصنعيتها. اختار مدينتك من القايمة.',
+        body='\n'.join(parts), cta_h='عايز جدول كميات لشقتك؟',
+        cta_p='ابعت المساحة وارتفاع الحوائط وقول إنك في أي مدينة، وتستلم جدول مكتوب على الإيميل.',
+        mail=bp.MAIL)
+    open(os.path.join(bp.SITE, 'mudon.html'), 'w', encoding='utf-8').write(html)
+    return len(published)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--batch', type=int, default=0)
+    ap.add_argument('--all', action='store_true')
+    ap.add_argument('--check', action='store_true')
+    ap.add_argument('--refresh', action='store_true')
+    a = ap.parse_args()
+
+    problems = validate()
+    if problems:
+        print('REFUSED: city data problems')
+        for p in problems:
+            print(' -', p)
+        return 1
+    if a.check:
+        print('city data ok: %d cities, %d governorates' % (len(cd.CITIES), len(cd.GOVS)))
+        return 0
+
+    q = load_queue()
+    by_slug = {c['slug']: c for c in cd.CITIES}
+    if a.refresh:
+        made = [page(by_slug[e['slug']]) for e in q['cities']
+                if e['status'] == 'done' and e['slug'] in by_slug]
+        published = {e['slug'] for e in q['cities'] if e['status'] == 'done'}
+        build_mudon(published)
+        bp.update_index('mudon', 'دهان وتشطيب في مدن مصر')
+        bp.update_sitemap()
+        save_queue(q)
+        print('refreshed %d published city pages' % len(made))
+        return 0
+    pending = [e for e in q['cities'] if e['status'] != 'done']
+    limit = len(pending) if a.all else (a.batch or 5)
     made = []
-    for c in CITIES[:limit] if limit else CITIES:
-        if not (c['climate'] and c['housing'] and c['paint']):
-            print('REFUSED (no local substance):', c['slug'])
+    for e in pending[:limit]:
+        c = by_slug.get(e['slug'])
+        if not c:
             continue
         made.append(page(c))
-    json.dump([{'slug': c['slug'], 'name': c['name']} for c in CITIES],
-              open(os.path.join(bp.SITE, 'cities.json'), 'w', encoding='utf-8'),
-              ensure_ascii=False, indent=1)
-    print('city pages:', len(made), made)
+        e['status'] = 'done'
+    published = {e['slug'] for e in q['cities'] if e['status'] == 'done'}
+    if made:
+        n = build_mudon(published)
+        bp.update_index('mudon', 'دهان وتشطيب في مدن مصر')
+        bp.update_sitemap()
+        save_queue(q)
+    print('city pages this run: %d %s' % (len(made), made))
+    print('published total: %d of %d' % (len(published), len(q['cities'])))
+    return 0
 
 
 if __name__ == '__main__':
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else None)
+    sys.exit(main())

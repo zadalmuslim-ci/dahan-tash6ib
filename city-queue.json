@@ -1,0 +1,1446 @@
+{
+ "cities": [
+  {
+   "slug": "dahan-el-qahira",
+   "name": "القاهرة",
+   "gov": "qahira",
+   "tier": 1,
+   "status": "done"
+  },
+  {
+   "slug": "dahan-el-giza",
+   "name": "الجيزة",
+   "gov": "giza",
+   "tier": 1,
+   "status": "done"
+  },
+  {
+   "slug": "dahan-el-iskandariya",
+   "name": "الإسكندرية",
+   "gov": "iskandariya",
+   "tier": 1,
+   "status": "done"
+  },
+  {
+   "slug": "dahan-el-mansoura",
+   "name": "المنصورة",
+   "gov": "dakahlia",
+   "tier": 1,
+   "status": "done"
+  },
+  {
+   "slug": "dahan-damanhour",
+   "name": "دمنهور",
+   "gov": "beheira",
+   "tier": 1,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-zagazig",
+   "name": "الزقازيق",
+   "gov": "sharqia",
+   "tier": 1,
+   "status": "done"
+  },
+  {
+   "slug": "dahan-tanta",
+   "name": "طنطا",
+   "gov": "gharbia",
+   "tier": 1,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-shibin-el-kom",
+   "name": "شبين الكوم",
+   "gov": "monufia",
+   "tier": 1,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-benha",
+   "name": "بنها",
+   "gov": "qalyubia",
+   "tier": 1,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-kafr-el-sheikh",
+   "name": "كفر الشيخ",
+   "gov": "kafr-el-sheikh",
+   "tier": 1,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-damietta",
+   "name": "دمياط",
+   "gov": "damietta",
+   "tier": 1,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-borsaid",
+   "name": "بورسعيد",
+   "gov": "borsaid",
+   "tier": 1,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-ismailia",
+   "name": "الإسماعيلية",
+   "gov": "ismailia",
+   "tier": 1,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-suwais",
+   "name": "السويس",
+   "gov": "suwais",
+   "tier": 1,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-ghardaqa",
+   "name": "الغردقة",
+   "gov": "bahr-el-ahmar",
+   "tier": 1,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-arish",
+   "name": "العريش",
+   "gov": "shamal-sina",
+   "tier": 1,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-tor",
+   "name": "الطور",
+   "gov": "ganub-sina",
+   "tier": 1,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-bani-sueif",
+   "name": "بني سويف",
+   "gov": "beni-suef",
+   "tier": 1,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-fayoum",
+   "name": "الفيوم",
+   "gov": "fayoum",
+   "tier": 1,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-minya",
+   "name": "المنيا",
+   "gov": "minya",
+   "tier": 1,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-asyut",
+   "name": "أسيوط",
+   "gov": "asyut",
+   "tier": 1,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-sohag",
+   "name": "سوهاج",
+   "gov": "sohag",
+   "tier": 1,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-qena",
+   "name": "قنا",
+   "gov": "qena",
+   "tier": 1,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-luxor",
+   "name": "الأقصر",
+   "gov": "luxor",
+   "tier": 1,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-aswan",
+   "name": "أسوان",
+   "gov": "aswan",
+   "tier": 1,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-kharga",
+   "name": "الخارجة",
+   "gov": "wadi-el-gedid",
+   "tier": 1,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-marsa-matrouh",
+   "name": "مرسى مطروح",
+   "gov": "matrouh",
+   "tier": 1,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-qahira-el-gedida",
+   "name": "القاهرة الجديدة",
+   "gov": "qahira",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-sitta-oktober",
+   "name": "٦ أكتوبر",
+   "gov": "giza",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-sheikh-zayed",
+   "name": "الشيخ زايد",
+   "gov": "giza",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-hawamdiya",
+   "name": "الحوامدية",
+   "gov": "giza",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-badrashin",
+   "name": "البدرشين",
+   "gov": "giza",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-saff",
+   "name": "الصف",
+   "gov": "giza",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-atfih",
+   "name": "أطفيح",
+   "gov": "giza",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-ayyat",
+   "name": "العياط",
+   "gov": "giza",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-kerdasa",
+   "name": "كرداسة",
+   "gov": "giza",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-awsim",
+   "name": "أوسيم",
+   "gov": "giza",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-monshaat-el-qanater",
+   "name": "منشأة القناطر",
+   "gov": "giza",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-borg-el-arab",
+   "name": "برج العرب",
+   "gov": "iskandariya",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-talkha",
+   "name": "طلخا",
+   "gov": "dakahlia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-mit-ghamr",
+   "name": "ميت غمر",
+   "gov": "dakahlia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-dekernes",
+   "name": "دكرنس",
+   "gov": "dakahlia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-belqas",
+   "name": "بلقاس",
+   "gov": "dakahlia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-sherbin",
+   "name": "شربين",
+   "gov": "dakahlia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-menyet-el-nasr",
+   "name": "منية النصر",
+   "gov": "dakahlia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-aga",
+   "name": "أجا",
+   "gov": "dakahlia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-manzala",
+   "name": "المنزلة",
+   "gov": "dakahlia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-gamaliya",
+   "name": "الجمالية",
+   "gov": "dakahlia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-bani-obeid",
+   "name": "بني عبيد",
+   "gov": "dakahlia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-nabaroh",
+   "name": "نبروه",
+   "gov": "dakahlia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-tami-el-amdid",
+   "name": "تمي الأمديد",
+   "gov": "dakahlia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-kurdi",
+   "name": "الكردي",
+   "gov": "dakahlia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-gamasa",
+   "name": "جمصة",
+   "gov": "dakahlia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-kafr-el-dawwar",
+   "name": "كفر الدوار",
+   "gov": "beheira",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-rashid",
+   "name": "رشيد",
+   "gov": "beheira",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-itay-el-baroud",
+   "name": "إيتاي البارود",
+   "gov": "beheira",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-abu-hommous",
+   "name": "أبو حمص",
+   "gov": "beheira",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-delinjat",
+   "name": "الدلنجات",
+   "gov": "beheira",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-edko",
+   "name": "إدكو",
+   "gov": "beheira",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-mahmoudia",
+   "name": "المحمودية",
+   "gov": "beheira",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-rahmaniya",
+   "name": "الرحمانية",
+   "gov": "beheira",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-shubrakhit",
+   "name": "شبراخيت",
+   "gov": "beheira",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-kom-hamada",
+   "name": "كوم حمادة",
+   "gov": "beheira",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-housh-issa",
+   "name": "حوش عيسى",
+   "gov": "beheira",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-badr",
+   "name": "بدر",
+   "gov": "beheira",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-wadi-el-natroun",
+   "name": "وادي النطرون",
+   "gov": "beheira",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-nobariya",
+   "name": "النوبارية",
+   "gov": "beheira",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-bilbeis",
+   "name": "بلبيس",
+   "gov": "sharqia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-ashir-min-ramadan",
+   "name": "العاشر من رمضان",
+   "gov": "sharqia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-menyet-el-qamh",
+   "name": "منيا القمح",
+   "gov": "sharqia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-abu-hammad",
+   "name": "أبو حماد",
+   "gov": "sharqia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-hehya",
+   "name": "ههيا",
+   "gov": "sharqia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-faqous",
+   "name": "فاقوس",
+   "gov": "sharqia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-diyarb-negm",
+   "name": "ديرب نجم",
+   "gov": "sharqia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-kafr-saqr",
+   "name": "كفر صقر",
+   "gov": "sharqia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-abu-kebir",
+   "name": "أبو كبير",
+   "gov": "sharqia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-awlad-saqr",
+   "name": "أولاد صقر",
+   "gov": "sharqia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-mashtoul-el-souq",
+   "name": "مشتول السوق",
+   "gov": "sharqia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-husseiniya",
+   "name": "الحسينية",
+   "gov": "sharqia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-ibrahimiya",
+   "name": "الإبراهيمية",
+   "gov": "sharqia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-qrein",
+   "name": "القرين",
+   "gov": "sharqia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-san-el-hagar",
+   "name": "صان الحجر",
+   "gov": "sharqia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-mahalla",
+   "name": "المحلة الكبرى",
+   "gov": "gharbia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-kafr-el-ziyat",
+   "name": "كفر الزيات",
+   "gov": "gharbia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-zefta",
+   "name": "زفتى",
+   "gov": "gharbia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-santa",
+   "name": "السنطة",
+   "gov": "gharbia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-basyoun",
+   "name": "بسيون",
+   "gov": "gharbia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-samannoud",
+   "name": "سمنود",
+   "gov": "gharbia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-qutour",
+   "name": "قطور",
+   "gov": "gharbia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-menouf",
+   "name": "منوف",
+   "gov": "monufia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-sadat",
+   "name": "السادات",
+   "gov": "monufia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-ashmoun",
+   "name": "أشمون",
+   "gov": "monufia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-bagour",
+   "name": "الباجور",
+   "gov": "monufia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-qweisna",
+   "name": "قويسنا",
+   "gov": "monufia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-barakat-el-sabaa",
+   "name": "بركة السبع",
+   "gov": "monufia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-tala",
+   "name": "تلا",
+   "gov": "monufia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-shohada",
+   "name": "الشهداء",
+   "gov": "monufia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-shubra-el-kheima",
+   "name": "شبرا الخيمة",
+   "gov": "qalyubia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-qanater-el-kheiriya",
+   "name": "القناطر الخيرية",
+   "gov": "qalyubia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-qalyub",
+   "name": "قليوب",
+   "gov": "qalyubia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-khanka",
+   "name": "الخانكة",
+   "gov": "qalyubia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-kafr-shukr",
+   "name": "كفر شكر",
+   "gov": "qalyubia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-toukh",
+   "name": "طوخ",
+   "gov": "qalyubia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-desouk",
+   "name": "دسوق",
+   "gov": "kafr-el-sheikh",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-fuwwa",
+   "name": "فوة",
+   "gov": "kafr-el-sheikh",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-sidi-salem",
+   "name": "سيدي سالم",
+   "gov": "kafr-el-sheikh",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-bila",
+   "name": "بيلا",
+   "gov": "kafr-el-sheikh",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-riyad",
+   "name": "الرياض",
+   "gov": "kafr-el-sheikh",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-qallin",
+   "name": "قلين",
+   "gov": "kafr-el-sheikh",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-hamoul",
+   "name": "الحامول",
+   "gov": "kafr-el-sheikh",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-baltim",
+   "name": "بلطيم",
+   "gov": "kafr-el-sheikh",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-motobas",
+   "name": "مطوبس",
+   "gov": "kafr-el-sheikh",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-ras-el-bar",
+   "name": "رأس البر",
+   "gov": "damietta",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-fareskour",
+   "name": "فارسكور",
+   "gov": "damietta",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-kafr-saad",
+   "name": "كفر سعد",
+   "gov": "damietta",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-zarqa",
+   "name": "الزرقا",
+   "gov": "damietta",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-mit-abu-ghalib",
+   "name": "ميت أبو غالب",
+   "gov": "damietta",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-kafr-el-batikha",
+   "name": "كفر البطيخ",
+   "gov": "damietta",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-port-fouad",
+   "name": "بورفؤاد",
+   "gov": "borsaid",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-fayed",
+   "name": "فايد",
+   "gov": "ismailia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-qantara-sharq",
+   "name": "القنطرة شرق",
+   "gov": "ismailia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-qantara-gharb",
+   "name": "القنطرة غرب",
+   "gov": "ismailia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-tel-el-kebir",
+   "name": "التل الكبير",
+   "gov": "ismailia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-abu-suweir",
+   "name": "أبو صوير",
+   "gov": "ismailia",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-arbaeen",
+   "name": "الأربعين",
+   "gov": "suwais",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-ataqa",
+   "name": "عتاقة",
+   "gov": "suwais",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-faisal",
+   "name": "فيصل",
+   "gov": "suwais",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-safaga",
+   "name": "سفاجا",
+   "gov": "bahr-el-ahmar",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-quseir",
+   "name": "القصير",
+   "gov": "bahr-el-ahmar",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-marsa-alam",
+   "name": "مرسى علم",
+   "gov": "bahr-el-ahmar",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-ras-ghareb",
+   "name": "رأس غارب",
+   "gov": "bahr-el-ahmar",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-shalateen",
+   "name": "شلاتين",
+   "gov": "bahr-el-ahmar",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-beer-el-abd",
+   "name": "بئر العبد",
+   "gov": "shamal-sina",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-sheikh-zuweid",
+   "name": "الشيخ زويد",
+   "gov": "shamal-sina",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-rafah",
+   "name": "رفح",
+   "gov": "shamal-sina",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-hasana",
+   "name": "الحسنة",
+   "gov": "shamal-sina",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-nakhl",
+   "name": "نخل",
+   "gov": "shamal-sina",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-sharm-el-sheikh",
+   "name": "شرم الشيخ",
+   "gov": "ganub-sina",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-dahab",
+   "name": "دهب",
+   "gov": "ganub-sina",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-nuweiba",
+   "name": "نويبع",
+   "gov": "ganub-sina",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-saint-catherine",
+   "name": "سانت كاترين",
+   "gov": "ganub-sina",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-abu-rudeis",
+   "name": "أبو رديس",
+   "gov": "ganub-sina",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-ras-sedr",
+   "name": "رأس سدر",
+   "gov": "ganub-sina",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-wasta",
+   "name": "الواسطى",
+   "gov": "beni-suef",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-nasser",
+   "name": "ناصر",
+   "gov": "beni-suef",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-ihnasya",
+   "name": "إهناسيا",
+   "gov": "beni-suef",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-beba",
+   "name": "ببا",
+   "gov": "beni-suef",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-simsta",
+   "name": "سمسطا",
+   "gov": "beni-suef",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-fashn",
+   "name": "الفشن",
+   "gov": "beni-suef",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-senoures",
+   "name": "سنورس",
+   "gov": "fayoum",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-itsa",
+   "name": "إطسا",
+   "gov": "fayoum",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-tamiya",
+   "name": "طامية",
+   "gov": "fayoum",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-abshway",
+   "name": "أبشواي",
+   "gov": "fayoum",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-youssef-el-seddiq",
+   "name": "يوسف الصديق",
+   "gov": "fayoum",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-mallawi",
+   "name": "ملوي",
+   "gov": "minya",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-samalout",
+   "name": "سمالوط",
+   "gov": "minya",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-bani-mazar",
+   "name": "بني مزار",
+   "gov": "minya",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-maghagha",
+   "name": "مغاغة",
+   "gov": "minya",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-abu-qurqas",
+   "name": "أبو قرقاص",
+   "gov": "minya",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-matai",
+   "name": "مطاي",
+   "gov": "minya",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-deir-mawas",
+   "name": "دير مواس",
+   "gov": "minya",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-adwa",
+   "name": "العدوة",
+   "gov": "minya",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-abnoub",
+   "name": "أبنوب",
+   "gov": "asyut",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-deirout",
+   "name": "ديروط",
+   "gov": "asyut",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-qusiya",
+   "name": "القوصية",
+   "gov": "asyut",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-manfalout",
+   "name": "منفلوط",
+   "gov": "asyut",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-abu-tig",
+   "name": "أبو تيج",
+   "gov": "asyut",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-sahel-salim",
+   "name": "ساحل سليم",
+   "gov": "asyut",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-badari",
+   "name": "البداري",
+   "gov": "asyut",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-ghanayem",
+   "name": "الغنايم",
+   "gov": "asyut",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-sadfa",
+   "name": "صدفا",
+   "gov": "asyut",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-tahta",
+   "name": "طهطا",
+   "gov": "sohag",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-girga",
+   "name": "جرجا",
+   "gov": "sohag",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-akhmeem",
+   "name": "أخميم",
+   "gov": "sohag",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-balina",
+   "name": "البلينا",
+   "gov": "sohag",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-maragha",
+   "name": "المراغة",
+   "gov": "sohag",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-monshaa",
+   "name": "المنشاة",
+   "gov": "sohag",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-dar-el-salam",
+   "name": "دار السلام",
+   "gov": "sohag",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-geheina",
+   "name": "جهينة",
+   "gov": "sohag",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-saqulta",
+   "name": "ساقلته",
+   "gov": "sohag",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-nag-hammadi",
+   "name": "نجع حمادي",
+   "gov": "qena",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-qift",
+   "name": "قفط",
+   "gov": "qena",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-dishna",
+   "name": "دشنا",
+   "gov": "qena",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-farshout",
+   "name": "فرشوط",
+   "gov": "qena",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-abu-tisht",
+   "name": "أبو تشت",
+   "gov": "qena",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-waqf",
+   "name": "الوقف",
+   "gov": "qena",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-naqada",
+   "name": "نقادة",
+   "gov": "qena",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-esna",
+   "name": "إسنا",
+   "gov": "luxor",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-armant",
+   "name": "أرمنت",
+   "gov": "luxor",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-toud",
+   "name": "الطود",
+   "gov": "luxor",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-bayadiya",
+   "name": "البياضية",
+   "gov": "luxor",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-kom-ombo",
+   "name": "كوم أمبو",
+   "gov": "aswan",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-edfu",
+   "name": "إدفو",
+   "gov": "aswan",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-daraw",
+   "name": "دراو",
+   "gov": "aswan",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-nasr-el-nuba",
+   "name": "نصر النوبة",
+   "gov": "aswan",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-abu-simbel",
+   "name": "أبو سمبل",
+   "gov": "aswan",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-dakhla",
+   "name": "الداخلة",
+   "gov": "wadi-el-gedid",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-farafra",
+   "name": "الفرافرة",
+   "gov": "wadi-el-gedid",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-paris",
+   "name": "باريس",
+   "gov": "wadi-el-gedid",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-balat",
+   "name": "بلاط",
+   "gov": "wadi-el-gedid",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-hammam",
+   "name": "الحمام",
+   "gov": "matrouh",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-alamein",
+   "name": "العلمين",
+   "gov": "matrouh",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-dabaa",
+   "name": "الضبعة",
+   "gov": "matrouh",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-siwa",
+   "name": "سيوة",
+   "gov": "matrouh",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-saloum",
+   "name": "السلوم",
+   "gov": "matrouh",
+   "tier": 2,
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-nagila",
+   "name": "النجيلة",
+   "gov": "matrouh",
+   "tier": 2,
+   "status": "pending"
+  }
+ ]
+}
