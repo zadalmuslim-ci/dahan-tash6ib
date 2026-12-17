@@ -23,12 +23,16 @@
   <url><loc>https://dahan-tash6ib.pages.dev/as-ar</loc><priority>0.8</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/dahan-aswan</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/dahan-asyut</loc><priority>0.6</priority></url>
+  <url><loc>https://dahan-tash6ib.pages.dev/dahan-awd-eltfal</loc><priority>0.7</priority></url>
+  <url><loc>https://dahan-tash6ib.pages.dev/dahan-azel-harara</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/dahan-bani-sueif</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/dahan-benha</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/dahan-borsaid</loc><priority>0.6</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/dahan-damanhour</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/dahan-damietta</loc><priority>0.7</priority></url>
+  <url><loc>https://dahan-tash6ib.pages.dev/dahan-decor</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/dahan-el-arish</loc><priority>0.7</priority></url>
+  <url><loc>https://dahan-tash6ib.pages.dev/dahan-el-balkona</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/dahan-el-fayoum</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/dahan-el-ghardaqa</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/dahan-el-giza</loc><priority>0.6</priority></url>
@@ -38,6 +42,9 @@
   <url><loc>https://dahan-tash6ib.pages.dev/dahan-el-mansoura</loc><priority>0.6</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/dahan-el-minya</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/dahan-el-qahira</loc><priority>0.6</priority></url>
+  <url><loc>https://dahan-tash6ib.pages.dev/dahan-el-salem</loc><priority>0.7</priority></url>
+  <url><loc>https://dahan-tash6ib.pages.dev/dahan-el-salon</loc><priority>0.7</priority></url>
+  <url><loc>https://dahan-tash6ib.pages.dev/dahan-el-sat7</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/dahan-el-suwais</loc><priority>0.6</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/dahan-el-tor</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/dahan-el-zagazig</loc><priority>0.6</priority></url>
@@ -57,6 +64,7 @@
   <url><loc>https://dahan-tash6ib.pages.dev/dahan-sohag</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/dahan-tanta</loc><priority>0.6</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/dahan-wajhat</loc><priority>0.7</priority></url>
+  <url><loc>https://dahan-tash6ib.pages.dev/dahan-zayti</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/ekhtiyar-el-lon</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/el-a3fan</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/el-amlah</loc><priority>0.7</priority></url>

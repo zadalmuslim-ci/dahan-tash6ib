@@ -95,49 +95,57 @@
    "slug": "dahan-zayti",
    "title": "اللاكيه الزيتي: فين يستخدم وفين يبوظ",
    "question": "اللاكيه يتحط فين؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "اللاكيه الزيتي: فين يستخدم وفين يبوظ"
   },
   {
    "slug": "dahan-decor",
    "title": "الدهانات الديكورية: ستوكو وترافرتين ومتى تستاهل",
    "question": "الدهان الديكوري يستاهل فلوسه؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "الدهانات الديكورية: ستوكو وترافرتين ومتى تستاهل"
   },
   {
    "slug": "dahan-azel-harara",
    "title": "الدهانات العازلة للحرارة: الحقائق قبل ما تدفع",
    "question": "الدهان العازل للحرارة بيفرق فعلاً؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "الدهانات العازلة للحرارة: الحقائق قبل ما تدفع"
   },
   {
    "slug": "dahan-el-salon",
    "title": "دهان الصالون: قرارات بتفرق في الشكل والعمر",
    "question": "أدهن الصالون إزاي؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "دهان الصالون: قرارات بتفرق في الشكل والعمر"
   },
   {
    "slug": "dahan-awd-eltfal",
    "title": "دهان أوض الأطفال: بين الاستحمال والأمان",
    "question": "إيه الدهان المناسب لأوضة أطفال؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "دهان أوض الأطفال: بين الاستحمال والأمان"
   },
   {
    "slug": "dahan-el-salem",
    "title": "دهان السلالم والمداخل: أكتر مكان بيتعب",
    "question": "إيه اللي يتحمل في السلم والمدخل؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "دهان السلالم والمداخل: أكتر مكان بيتعب"
   },
   {
    "slug": "dahan-el-balkona",
    "title": "دهان البلكونة والسقف الخارجي",
    "question": "أدهن البلكونة بإيه؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "دهان البلكونة والسقف الخارجي"
   },
   {
    "slug": "dahan-el-sat7",
    "title": "دهان الأسقف: ليه بيتقشر وإزاي يطلع نضيف",
    "question": "إزاي أدهن السقف من غير مشاكل؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "دهان الأسقف: ليه بيتقشر وإزاي يطلع نضيف"
   },
   {
    "slug": "dahan-el-matbakh-el-saghir",
