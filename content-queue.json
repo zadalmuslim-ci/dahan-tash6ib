@@ -151,49 +151,57 @@
    "slug": "dahan-el-matbakh-el-saghir",
    "title": "دهان مطبخ صغير: إضاءة ولون ونوع",
    "question": "أدهن مطبخ صغير إزاي؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "دهان مطبخ صغير: إضاءة ولون ونوع"
   },
   {
    "slug": "dahan-el-igaar",
    "title": "دهان الشقة الإيجار: أرخص حل مقبول",
    "question": "عايز أدهن شقة إيجار بأقل تكلفة؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "دهان الشقة الإيجار: أرخص حل مقبول"
   },
   {
    "slug": "tanseeq-alwan",
    "title": "تنسيق ألوان الشقة: قاعدة بسيطة تمشي عليها",
    "question": "أنسق ألوان الشقة إزاي؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "تنسيق ألوان الشقة: قاعدة بسيطة تمشي عليها"
   },
   {
    "slug": "lon-el-saqf",
    "title": "لون السقف: أبيض ولا نفس لون الحيطة؟",
    "question": "أدهن السقف بإيه؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "لون السقف: أبيض ولا نفس لون الحيطة؟"
   },
   {
    "slug": "alwan-hadiya",
    "title": "ألوان هادية للشقة: قايمة عملية",
    "question": "إيه الألوان الهادية اللي مش هتملّ؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "ألوان هادية للشقة: قايمة عملية"
   },
   {
    "slug": "lon-el-hayt-el-momayaz",
    "title": "الحيطة المميزة: تختارها فين وإزاي",
    "question": "أعمل حيطة مميزة فين؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "الحيطة المميزة: تختارها فين وإزاي"
   },
   {
    "slug": "tahdir-el-sat7",
    "title": "تجهيز السطح قبل الدهان: أهم ٧٠٪ من الشغل",
    "question": "أجهز الحيطة إزاي قبل الدهان؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "تجهيز السطح قبل الدهان: أهم ٧٠٪ من الشغل"
   },
   {
    "slug": "el-sanfara",
    "title": "الصنفرة: المقاسات والترتيب الصح",
    "question": "أصنفر بمقاس كام؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "الصنفرة: المقاسات والترتيب الصح"
   },
   {
    "slug": "adawat-el-dahan",

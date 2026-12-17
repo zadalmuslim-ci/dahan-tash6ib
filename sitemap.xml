@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://dahan-tash6ib.pages.dev/alwan-hadiya</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/as-ar-aswan</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/as-ar-asyut</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/as-ar-bani-sueif</loc><priority>0.7</priority></url>
@@ -36,11 +37,13 @@
   <url><loc>https://dahan-tash6ib.pages.dev/dahan-el-fayoum</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/dahan-el-ghardaqa</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/dahan-el-giza</loc><priority>0.6</priority></url>
+  <url><loc>https://dahan-tash6ib.pages.dev/dahan-el-igaar</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/dahan-el-iskandariya</loc><priority>0.6</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/dahan-el-ismailia</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/dahan-el-kharga</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/dahan-el-mahalla</loc><priority>0.6</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/dahan-el-mansoura</loc><priority>0.6</priority></url>
+  <url><loc>https://dahan-tash6ib.pages.dev/dahan-el-matbakh-el-saghir</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/dahan-el-minya</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/dahan-el-qahira</loc><priority>0.6</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/dahan-el-salem</loc><priority>0.7</priority></url>
@@ -73,6 +76,7 @@
   <url><loc>https://dahan-tash6ib.pages.dev/el-dahan-el-ghali</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/el-foqa3at</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/el-khoshona</loc><priority>0.7</priority></url>
+  <url><loc>https://dahan-tash6ib.pages.dev/el-sanfara</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/el-shokook</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/el-taqteer</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/hasba-dahan</loc><priority>0.9</priority></url>
@@ -83,16 +87,20 @@
   <url><loc>https://dahan-tash6ib.pages.dev/khidma</loc><priority>0.8</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/les-el-mahal</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/leshh-el-dahan-bey2ashar</loc><priority>0.7</priority></url>
+  <url><loc>https://dahan-tash6ib.pages.dev/lon-el-hayt-el-momayaz</loc><priority>0.7</priority></url>
+  <url><loc>https://dahan-tash6ib.pages.dev/lon-el-saqf</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/mat-wala-nos-lame3</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/moqarana</loc><priority>0.8</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/mosana3a-el-meter</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/mudon</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/taghtiya-el-liter</loc><priority>0.7</priority></url>
+  <url><loc>https://dahan-tash6ib.pages.dev/tahdir-el-sat7</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/tajdid-wala-jadid</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/taklifat-dahan-100-meter</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/taklifat-dahan-130-meter</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/taklifat-dahan-70-meter</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/taklifat-el-meter</loc><priority>0.7</priority></url>
+  <url><loc>https://dahan-tash6ib.pages.dev/tanseeq-alwan</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/tasli7-dahan-saye2</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/tawfir-flous-el-dahan</loc><priority>0.7</priority></url>
   <url><loc>https://dahan-tash6ib.pages.dev/teshtri-dahan</loc><priority>0.7</priority></url>
