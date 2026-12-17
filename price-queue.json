@@ -1,0 +1,84 @@
+{
+ "cities": [
+  {
+   "slug": "dahan-el-qahira",
+   "status": "done"
+  },
+  {
+   "slug": "dahan-el-giza",
+   "status": "done"
+  },
+  {
+   "slug": "dahan-el-iskandariya",
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-mansoura",
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-mahalla",
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-tanta",
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-asyut",
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-zagazig",
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-ismailia",
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-borsaid",
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-suwais",
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-minya",
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-sohag",
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-luxor",
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-aswan",
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-fayoum",
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-bani-sueif",
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-shibin-el-kom",
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-damanhour",
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-ghardaqa",
+   "status": "pending"
+  }
+ ]
+}
