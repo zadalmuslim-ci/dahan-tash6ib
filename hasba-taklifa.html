@@ -139,11 +139,13 @@
 (function(){
   var $ = function(id){ return document.getElementById(id); };
   var PRICES = {
-    econ:{em:[95,120], seal:[45,65], putty:[300,420]},
-    mid:{em:[150,175], seal:[50,70], putty:[300,420]},
-    prem:{em:[245,295], seal:[55,80], putty:[300,420]}
+    econ:{em:[94,122], seal:[50,78], putty:[280,450]},
+    mid:{em:[150,167], seal:[50,78], putty:[280,450]},
+    prem:{em:[244,289], seal:[50,78], putty:[280,450]}
   };
-  var LABOR = { '1':[30,55], '2':[65,110], '3':[80,140] };
+  // Labour bands are the published ones, per square metre of FLAT area,
+  // labour only: 30-55 wall painting, 65-110 putty plus paint.
+  var LABOR = { '1':[30,55], '2':[65,110], '3':[65,110] };
   var COATS = { '1':2, '2':2, '3':3 };
 
   function val(id){ var v = parseFloat($(id).value); return isNaN(v)?0:v; }
@@ -152,6 +154,7 @@
 
   function calc(e){
     if (e) e.preventDefault();
+    var flat = radio('basis') === 'flat' ? val('flatArea') : val('surface') / 3;
     var area = radio('basis') === 'flat' ? val('flatArea') * 3 : val('surface');
     if (area <= 0){ alert('اكتب مساحة أكبر من صفر'); return; }
     var lvl = radio('level'), coats = COATS[lvl], p = PRICES[$('tier').value];
@@ -163,11 +166,11 @@
 
     var mLo = paintL*p.em[0] + sealL*p.seal[0] + bags*p.putty[0];
     var mHi = paintL*p.em[1] + sealL*p.seal[1] + bags*p.putty[1];
-    var lLo = area*LABOR[lvl][0], lHi = area*LABOR[lvl][1];
+    var lLo = flat*LABOR[lvl][0], lHi = flat*LABOR[lvl][1];
     var tLo = (mLo+lLo)*0.03, tHi = (mHi+lHi)*0.03;
 
     $('bigTotal').innerHTML = 'من ' + fmt(mLo+lLo+tLo) + ' إلى ' + fmt(mHi+lHi+tHi) + ' <small>جنيه</small>';
-    $('perMeter').textContent = 'يعني من ' + fmt((mLo+lLo+tLo)/area) + ' إلى ' + fmt((mHi+lHi+tHi)/area) + ' جنيه للمتر المربع من مساحة الدهان.';
+    $('perMeter').textContent = 'يعني من ' + fmt((mLo+lLo+tLo)/flat) + ' إلى ' + fmt((mHi+lHi+tHi)/flat) + ' جنيه للمتر المربع من مساحة الشقة.';
     $('oArea').textContent = fmt(area) + ' م²';
     $('oPaint').textContent = fmt(paintL) + ' لتر (' + coats.toLocaleString('ar-EG') + ' وجوه) — من ' + fmt(paintL*p.em[0]) + ' إلى ' + fmt(paintL*p.em[1]) + ' جنيه';
     $('oSeal').textContent = needSeal ? fmt(sealL) + ' لتر — من ' + fmt(sealL*p.seal[0]) + ' إلى ' + fmt(sealL*p.seal[1]) + ' جنيه' : 'مش داخل في المستوى ده';
