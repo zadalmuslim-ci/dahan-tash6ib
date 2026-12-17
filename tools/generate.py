@@ -65,7 +65,8 @@ def call_model(topic):
     else:
         url = os.environ.get('MODEL_URL', 'https://api.groq.com/openai/v1/chat/completions')
         body = {'model': os.environ.get('MODEL_NAME', 'llama-3.3-70b-versatile'),
-                'messages': [{'role': 'user', 'content': prompt}], 'temperature': 0.7}
+                'messages': [{'role': 'user', 'content': prompt}], 'temperature': 0.7,
+                'response_format': {'type': 'json_object'}}
     req = urllib.request.Request(url, data=json.dumps(body).encode(),
                                  headers={'Content-Type': 'application/json'})
     with urllib.request.urlopen(req, timeout=120) as r:
