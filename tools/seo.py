@@ -9,6 +9,11 @@ import os
 import re
 
 BASE = 'https://dahan-tash6ib.pages.dev/'
+
+# Search Console and Bing Webmaster verification. Empty means not verified yet;
+# fill the content string in and every page carries the tag on the next run.
+VERIFY = {'google': '', 'bing': ''}
+VERIFY_TAG = {'google': 'google-site-verification', 'bing': 'msvalidate.01'}
 SITE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 # Priority by role, so a calculator outranks a city page in the sitemap.
@@ -49,6 +54,24 @@ def priority(name):
     return '0.7'
 
 
+def add_verification():
+    added = 0
+    for key, content in VERIFY.items():
+        if not content:
+            continue
+        tag = '<meta name="%s" content="%s">' % (VERIFY_TAG[key], content)
+        for name in _pages():
+            p = os.path.join(SITE, name)
+            s = open(p, encoding='utf-8').read()
+            if tag in s:
+                continue
+            s = re.sub(r'<meta name="%s"[^>]*>\n?' % VERIFY_TAG[key], '', s)
+            s = s.replace('</head>', tag + '\n</head>', 1)
+            open(p, 'w', encoding='utf-8').write(s)
+            added += 1
+    return added
+
+
 def add_canonicals():
     """Give every page a canonical for the live address, exactly once."""
     changed = 0
@@ -85,6 +108,7 @@ def write_robots():
 
 
 def apply():
+    add_verification()
     c = add_canonicals()
     n = write_sitemap()
     write_robots()
