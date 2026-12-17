@@ -10,6 +10,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -66,6 +67,7 @@ def call_model(topic):
         url = os.environ.get('MODEL_URL', 'https://api.groq.com/openai/v1/chat/completions')
         body = {'model': os.environ.get('MODEL_NAME', 'llama-3.3-70b-versatile'),
                 'messages': [{'role': 'user', 'content': prompt}], 'temperature': 0.7,
+                'max_tokens': 1500,
                 'response_format': {'type': 'json_object'}}
     headers = {'Content-Type': 'application/json',
                'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) dahan-site/1.0',
@@ -73,8 +75,22 @@ def call_model(topic):
     if provider != 'gemini':
         headers['Authorization'] = 'Bearer ' + key
     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers)
-    with urllib.request.urlopen(req, timeout=120) as r:
-        data = json.load(r)
+    last = None
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                data = json.load(r)
+            break
+        except urllib.error.HTTPError as exc:
+            if exc.code in (429, 500, 502, 503):
+                last = exc
+                wait = 30 * (attempt + 1)
+                print('retry in %ss after %s' % (wait, exc.code))
+                time.sleep(wait)
+                continue
+            raise
+    else:
+        raise last
     if provider == 'gemini':
         text = data['candidates'][0]['content']['parts'][0]['text']
     else:
