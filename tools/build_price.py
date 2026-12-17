@@ -127,12 +127,15 @@ def page(c):
     <h2 class="sec" style="margin-top:0">احسب على مساحتك</h2>
     <p>السعر النهائي بيعتمد على مساحة شقتك وحالة الحوائط وعدد الوجوه. الحاسبة بتطلع الكمية والتكلفة على مساحتك إنت، مش على متوسط.</p>
     <a class="btn btn-teal" href="hasba-taklifa.html">احسب تكلفة شقتك</a>
-    <p><a href="%(citypage)s.html">دهان وتشطيب في %(name)s — الصفحة الكاملة</a> · <a href="mudon.html">كل المدن</a></p>
+    <p>%(citylink)s · <a href="mudon.html">كل المدن</a></p>
   </section>
 """ % dict(name=name, band=band, labour=rows(LABOUR, ['البند', 'السعر التقريبي', 'ملاحظة']),
            materials=rows(MATERIALS, ['المنتج', 'السعر (جنيه)', 'المصدر']),
            note=c['note'], climate=g['climate'], paint=g['paint'],
-           qa='\n'.join(qa_html), citypage=c['slug'])
+           qa='\n'.join(qa_html),
+           citylink=('<a href="%s.html">دهان وتشطيب في %s — الصفحة الكاملة</a>' % (c['slug'], name)
+                     if os.path.exists(os.path.join(bp.SITE, c['slug'] + '.html'))
+                     else '<a href="mudon.html">دهان وتشطيب في باقي المدن</a>'))
 
     html = bp.HEAD.format(
         title='سعر متر الدهان والتشطيب في %s — ٢٠٢٦' % name,
