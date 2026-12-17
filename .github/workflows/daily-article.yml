@@ -73,6 +73,6 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           rm -rf dist && mkdir dist
-          cp -r *.html assets robots.txt sitemap.xml dist/
+          cp -r *.html *.txt assets robots.txt sitemap.xml dist/
           ls dist | wc -l
           npx --yes wrangler@4 pages deploy dist --project-name=dahan-tash6ib --branch=main --commit-dirty=true
