@@ -334,6 +334,194 @@
    "title": "إزاي تشتري دهان من المحل من غير ما تتغش",
    "question": "إزاي أشتري دهان صح؟",
    "status": "done"
+  },
+  {
+   "slug": "seer-dahan-goten",
+   "title": "سعر دهان جوتن في مصر ٢٠٢٦",
+   "question": "دهان جوتن بكام النهاردة؟",
+   "status": "done",
+   "published_title": "سعر دهان جوتن في مصر ٢٠٢٦"
+  },
+  {
+   "slug": "seer-dahan-sipes",
+   "title": "سعر دهان سايبس في مصر ٢٠٢٦",
+   "question": "سايبس بكام؟",
+   "status": "done",
+   "published_title": "سعر دهان سايبس في مصر ٢٠٢٦"
+  },
+  {
+   "slug": "seer-dahan-glc",
+   "title": "سعر دهان GLC في مصر ٢٠٢٦",
+   "question": "دهان GLC بكام؟",
+   "status": "done",
+   "published_title": "سعر دهان GLC في مصر ٢٠٢٦"
+  },
+  {
+   "slug": "seer-fenomastic",
+   "title": "فينوماستيك جوتن بكام؟ ومتى يستاهل",
+   "question": "فينوماستيك بكام؟",
+   "status": "done",
+   "published_title": "فينوماستيك جوتن بكام؟ ومتى يستاهل"
+  },
+  {
+   "slug": "seer-sipes-700",
+   "title": "سايبس ٧٠٠ بكام؟ مقارنة بالاقتصادي",
+   "question": "سايبس ٧٠٠ بكام؟",
+   "status": "done",
+   "published_title": "سايبس ٧٠٠ بكام؟ مقارنة بالاقتصادي"
+  },
+  {
+   "slug": "seer-seller-goten",
+   "title": "سعر سيلر جوتن بكام؟ وليه مش بند توفير",
+   "question": "سيلر جوتن بكام؟",
+   "status": "done",
+   "published_title": "سعر سيلر جوتن بكام؟ وليه مش بند توفير"
+  },
+  {
+   "slug": "seer-shikaret-maajoon",
+   "title": "سعر شيكارة المعجون ٢٥ كجم",
+   "question": "شيكارة المعجون بكام؟",
+   "status": "done",
+   "published_title": "سعر شيكارة المعجون ٢٥ كجم"
+  },
+  {
+   "slug": "el-gezira-wala-sika",
+   "title": "الجزيرة ولا سيكا: إزاي تقارن بين ماركتين",
+   "question": "الجزيرة أحسن ولا سيكا؟ إزاي أقرر؟",
+   "status": "pending"
+  },
+  {
+   "slug": "seer-dahan-kabci",
+   "title": "دهان كابسي: إزاي تعرف سعره الحقيقي قبل ما تشتري",
+   "question": "كابسي بكام؟ إزاي أتأكد من السعر؟",
+   "status": "pending"
+  },
+  {
+   "slug": "seer-dahan-modern",
+   "title": "دهان مودرن: إزاي تعرف سعره الحقيقي قبل ما تشتري",
+   "question": "مودرن بكام؟ إزاي أتأكد من السعر؟",
+   "status": "pending"
+  },
+  {
+   "slug": "el-taqshir-ba3d-el-dahan",
+   "title": "التقشير بعد الدهان: السبب والحل",
+   "question": "الدهان قشر بعد أسبوع، ليه؟",
+   "status": "done",
+   "published_title": "التقشير بعد الدهان: السبب والحل"
+  },
+  {
+   "slug": "el-foqa3at-ba3d-el-dahan",
+   "title": "الفقاعات بعد الدهان: منين بتيجي",
+   "question": "فقاعات في الدهان، أعمل إيه؟",
+   "status": "pending"
+  },
+  {
+   "slug": "boqa3-ba3d-el-dahan",
+   "title": "بقع بعد الدهان: أنواعها وسببها",
+   "question": "بقع طلعت بعد الدهان، دي إيه؟",
+   "status": "pending"
+  },
+  {
+   "slug": "re7et-el-dahan",
+   "title": "ريحة الدهان: إزاي تخلص منها بسرعة",
+   "question": "ريحة الدهان بتقعد كتير، أعمل إيه؟",
+   "status": "pending"
+  },
+  {
+   "slug": "lon-mokhtalef-3an-el-katalog",
+   "title": "اللون طلع مختلف عن الكتالوج",
+   "question": "اللون طلع مختلف عن الكتالوج، ليه؟",
+   "status": "pending"
+  },
+  {
+   "slug": "el-dahan-beyt2asher-ba3d-shahr",
+   "title": "الدهان بيتقشر بعد شهر: السبب الحقيقي",
+   "question": "الدهان قشر بعد شهر من الدهان",
+   "status": "pending"
+  },
+  {
+   "slug": "khotot-el-rol",
+   "title": "خطوط وعلامات الرول في الدهان",
+   "question": "علامات الرول بتبان، إزاي أمنعها؟",
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-ghir-motasawi",
+   "title": "الدهان مش متساوي: البقع اللامعة والمطفية",
+   "question": "الدهان طلع مش متساوي",
+   "status": "pending"
+  },
+  {
+   "slug": "el-hawaf-wel-arkan",
+   "title": "الحواف والأركان في الدهان: إزاي تطلع نضيفة",
+   "question": "الحواف والأركان بتطلع وحشة",
+   "status": "pending"
+  },
+  {
+   "slug": "el-dahan-beylezza2",
+   "title": "الدهان بيلزق بعد أيام: السبب والحل",
+   "question": "الدهان بيلزق لما ألمسه",
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-mahall-el-tegary",
+   "title": "دهان محل تجاري: قرارات بتفرق في التكلفة",
+   "question": "عايز أدهن محل تجاري، أحسبها إزاي؟",
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-maktab",
+   "title": "دهان المكتب: إضاءة وصوت وشكل",
+   "question": "دهان مكتب إزاي؟",
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-3eyada",
+   "title": "دهان العيادة: نظافة وشكل مطمئن",
+   "question": "دهان عيادة إزاي؟",
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-ma3rad",
+   "title": "دهان المعرض: الحيطة اللي بتعرض",
+   "question": "دهان معرض إزاي؟",
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-kafe",
+   "title": "دهان الكافيه: ألوان بتعيش مع الاستخدام",
+   "question": "دهان كافيه إزاي؟",
+   "status": "pending"
+  },
+  {
+   "slug": "wajhat-el-mahall",
+   "title": "واجهة المحل من بره: الدهان اللي بيجيب زباين",
+   "question": "واجهة المحل أدهنها إزاي؟",
+   "status": "pending"
+  },
+  {
+   "slug": "tash6ib-mahall-bakam",
+   "title": "تشطيب محل بكام؟ إزاي تحسبها قبل ما تتفق",
+   "question": "تشطيب محل تجاري بيتكلف كام؟",
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-mahall-saghir",
+   "title": "دهان محل صغير بأقل تكلفة",
+   "question": "محل صغير، أدهنه بأقل تكلفة إزاي؟",
+   "status": "pending"
+  },
+  {
+   "slug": "dahan-el-makhbaz",
+   "title": "دهان المخبز: حرارة ودهون وبخار",
+   "question": "مخبز محتاج دهان إيه؟",
+   "status": "pending"
+  },
+  {
+   "slug": "tash6ib-maktab-saghir",
+   "title": "تشطيب مكتب صغير: الأولويات",
+   "question": "مكتب صغير، أبدأ منين؟",
+   "status": "pending"
   }
  ]
 }

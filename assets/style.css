@@ -131,3 +131,10 @@ h3{font-size:18px;margin:18px 0 6px}
 
 .unit{color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap}
 .src{font-size:13px;color:var(--muted)}
+
+/* WhatsApp: the channel people actually use to order */
+.wa-bar{background:#e9f8ef;border-bottom:1px solid #c6ead4;padding:8px 12px;text-align:center}
+.wa-bar a{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;font-weight:700;font-size:15px;padding:9px 16px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(37,211,102,.25)}
+.wa-bar a:active{background:#1eb457}
+.btn-wa{background:#25d366;color:#fff}
+.btn-wa:active{background:#1eb457}
