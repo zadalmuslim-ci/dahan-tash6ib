@@ -33,7 +33,7 @@
    "name": "دمنهور",
    "gov": "beheira",
    "tier": 1,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-zagazig",
@@ -47,77 +47,77 @@
    "name": "طنطا",
    "gov": "gharbia",
    "tier": 1,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-shibin-el-kom",
    "name": "شبين الكوم",
    "gov": "monufia",
    "tier": 1,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-benha",
    "name": "بنها",
    "gov": "qalyubia",
    "tier": 1,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-kafr-el-sheikh",
    "name": "كفر الشيخ",
    "gov": "kafr-el-sheikh",
    "tier": 1,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-damietta",
    "name": "دمياط",
    "gov": "damietta",
    "tier": 1,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-borsaid",
    "name": "بورسعيد",
    "gov": "borsaid",
    "tier": 1,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-ismailia",
    "name": "الإسماعيلية",
    "gov": "ismailia",
    "tier": 1,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-suwais",
    "name": "السويس",
    "gov": "suwais",
    "tier": 1,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-ghardaqa",
    "name": "الغردقة",
    "gov": "bahr-el-ahmar",
    "tier": 1,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-arish",
    "name": "العريش",
    "gov": "shamal-sina",
    "tier": 1,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-tor",
    "name": "الطور",
    "gov": "ganub-sina",
    "tier": 1,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-bani-sueif",
