@@ -1,6 +1,9 @@
 # -*- coding: utf-8 -*-
 """Generate one article from the topic queue, validate it, and publish it.
 
+Provider chain: Groq -> OpenRouter -> Cloudflare Workers AI, same interface.
+A block, a rate limit or an auth error on one provider moves the run to the next.
+
 Refuses to publish when the text invents a price or a coverage figure, when the
 topic is already published, or when the page is too thin. On any refusal it
 exits non-zero before writing anything, so the workflow never commits and the
@@ -11,6 +14,7 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -19,17 +23,15 @@ import build_page as bp
 SITE = bp.SITE
 QUEUE = os.path.join(SITE, 'content-queue.json')
 
-# The only money figures the site stands behind (from the sourced price guide).
 ALLOWED_PRICES = {280, 300, 420, 450, 480, 525, 700, 850, 950, 1100, 1350,
                   1450, 1500, 1800, 2150, 2200, 2400, 2500, 2600}
-# Coverage per litre per coat: smooth 12, normal 10, rough 8 (sealer 11/10/8, exterior 10/9/7).
 ALLOWED_COVERAGE = {7, 8, 9, 10, 11, 12}
 FORBIDDEN_CURRENCY = ('دولار', 'ريال', 'درهم', 'يورو', 'دينار')
 
 HOUSE = """قواعد البيت اللي مينفعش تتكسر:
 - اكتب بالمصري العامي، جمل قصيرة، من غير مبالغات ولا كلام تسويقي.
 - ممنوع كتابة أي إجمالي بالجنيه (زي «الشقة هتكلف ١٣٥٠٠ جنيه»). اكتب أسعار الوحدات بس: سعر البستلة أو سعر المتر.
-- ممنوع تأليف أي سعر. الأسعار المسموحة فقط: ٢٨٠، ٣٠٠، ٤٢٠، ٤٥٠، ٤٨٠، ٥٢٥، ٧٠٠، ٨٥٠، ٩٥٠، ١١٠٠، ١٣٥٠، ١٤٥٠، ١٥٠٠، ١٨٠٠، ٢١٥٠، ٢٢٠٠، ٢٤٠٠، ٢٥٠٠، ٢٦٠٠ جنيه.
+- الأسعار المسموحة فقط: ٢٨٠، ٣٠٠، ٤٢٠، ٤٥٠، ٤٨٠، ٥٢٥، ٧٠٠، ٨٥٠، ٩٥٠، ١١٠٠، ١٣٥٠، ١٤٥٠، ١٥٠٠، ١٨٠٠، ٢١٥٠، ٢٢٠٠، ٢٤٠٠، ٢٥٠٠، ٢٦٠٠ جنيه.
 - ممنوع تأليف معدل فرد. المسموح: من ٧ إلى ١٢ متر مربع للتر في الوجه الواحد.
 - مساحة الدهان = مساحة الشقة × ٣. المعجون: شيكارة ٢٥ كجم تعمل ٢٥ إلى ٣٠ متر.
 - ممنوع أي ادعاء مؤهل هندسي أو سنوات خبرة أو شهادات.
@@ -47,60 +49,100 @@ SCHEMA = """رجّع JSON فقط بالشكل ده:
 
 
 def normalize(s):
-    table = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
-    return s.translate(table)
+    return s.translate(str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789'))
 
 
-def call_model(topic):
-    key = os.environ.get('MODEL_API_KEY', '').strip()
-    if not key:
-        raise SystemExit('MODEL_API_KEY missing')
-    provider = os.environ.get('MODEL_PROVIDER', 'gemini')
-    prompt = (HOUSE + '\n\nالموضوع: ' + topic['title'] + '\nالسؤال اللي بيجاوب عليه: '
-              + topic.get('question', topic['title']) + '\n\n' + SCHEMA)
-    if provider == 'gemini':
-        model = os.environ.get('MODEL_NAME', 'gemini-2.0-flash')
-        url = ('https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent?key=%s'
-               % (model, key))
-        body = {'contents': [{'parts': [{'text': prompt}]}],
-                'generationConfig': {'responseMimeType': 'application/json', 'temperature': 0.7}}
-    else:
-        url = os.environ.get('MODEL_URL', 'https://api.groq.com/openai/v1/chat/completions')
-        body = {'model': os.environ.get('MODEL_NAME', 'llama-3.3-70b-versatile'),
-                'messages': [{'role': 'user', 'content': prompt}], 'temperature': 0.7,
-                'max_tokens': 1500,
-                'response_format': {'type': 'json_object'}}
-    headers = {'Content-Type': 'application/json',
-               'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) dahan-site/1.0',
-               'Accept': 'application/json'}
-    if provider != 'gemini':
-        headers['Authorization'] = 'Bearer ' + key
-    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers)
+def _post(url, body, headers, attempts=3):
+    headers = dict(headers)
+    headers.setdefault('User-Agent', 'Mozilla/5.0 (X11; Linux x86_64) dahan-site/1.0')
+    headers.setdefault('Content-Type', 'application/json')
     last = None
-    for attempt in range(4):
+    for i in range(attempts):
+        req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers)
         try:
             with urllib.request.urlopen(req, timeout=120) as r:
-                data = json.load(r)
-            break
+                return json.load(r)
         except urllib.error.HTTPError as exc:
-            if exc.code in (429, 500, 502, 503):
+            if exc.code in (429, 500, 502, 503, 504) and i < attempts - 1:
                 last = exc
-                wait = 30 * (attempt + 1)
-                print('retry in %ss after %s' % (wait, exc.code))
-                time.sleep(wait)
+                time.sleep(20 * (i + 1))
                 continue
             raise
-    else:
-        raise last
-    if provider == 'gemini':
-        text = data['candidates'][0]['content']['parts'][0]['text']
-    else:
-        text = data['choices'][0]['message']['content']
+    raise last
+
+
+def _parse(text):
     text = text.strip()
     if text.startswith('```'):
         text = re.sub(r'^```[a-z]*\n?', '', text)
         text = re.sub(r'\n?```$', '', text)
     return json.loads(text)
+
+
+def call_groq(prompt, key):
+    data = _post('https://api.groq.com/openai/v1/chat/completions',
+                 {'model': os.environ.get('GROQ_MODEL', 'qwen/qwen3.8-27b'),
+                  'messages': [{'role': 'user', 'content': prompt}],
+                  'temperature': 0.7, 'max_tokens': 1500,
+                  'response_format': {'type': 'json_object'}},
+                 {'Authorization': 'Bearer ' + key})
+    return _parse(data['choices'][0]['message']['content'])
+
+
+def call_openrouter(prompt, key):
+    data = _post('https://openrouter.ai/api/v1/chat/completions',
+                 {'model': os.environ.get('OPENROUTER_MODEL',
+                                          'meta-llama/llama-3.3-70b-instruct:free'),
+                  'messages': [{'role': 'user', 'content': prompt}],
+                  'temperature': 0.7, 'max_tokens': 1500},
+                 {'Authorization': 'Bearer ' + key,
+                  'HTTP-Referer': 'https://zadalmuslim-ci.github.io/dahan-tash6ib/',
+                  'X-Title': 'dahan-tash6ib'})
+    return _parse(data['choices'][0]['message']['content'])
+
+
+def call_cloudflare(prompt, key):
+    acct = os.environ.get('CLOUDFLARE_ACCOUNT_ID', '').strip()
+    if not acct:
+        raise RuntimeError('CLOUDFLARE_ACCOUNT_ID missing')
+    model = os.environ.get('CLOUDFLARE_MODEL', '@cf/meta/llama-3.3-70b-instruct-fp8-fast')
+    data = _post('https://api.cloudflare.com/client/v4/accounts/%s/ai/run/%s' % (acct, model),
+                 {'messages': [{'role': 'user', 'content': prompt}], 'max_tokens': 1500},
+                 {'Authorization': 'Bearer ' + key})
+    if not data.get('success', True):
+        raise RuntimeError('cloudflare error: %s' % str(data.get('errors'))[:200])
+    res = data['result']
+    text = res.get('response') if isinstance(res, dict) else res
+    return _parse(text)
+
+
+CHAIN = [
+    ('groq', 'MODEL_API_KEY', call_groq),
+    ('openrouter', 'OPENROUTER_API_KEY', call_openrouter),
+    ('cloudflare', 'CLOUDFLARE_API_TOKEN', call_cloudflare),
+]
+
+
+def call_model(topic):
+    prompt = (HOUSE + '\n\nالموضوع: ' + topic['title'] + '\nالسؤال اللي بيجاوب عليه: '
+              + topic.get('question', topic['title']) + '\n\n' + SCHEMA)
+    tried = []
+    for name, env, fn in CHAIN:
+        key = os.environ.get(env, '').strip()
+        if not key:
+            tried.append(name + ':no-key')
+            continue
+        try:
+            page = fn(prompt, key)
+            print('provider used:', name)
+            return page
+        except urllib.error.HTTPError as exc:
+            tried.append('%s:%s' % (name, exc.code))
+            print('provider %s failed with HTTP %s, moving on' % (name, exc.code))
+        except Exception as exc:  # noqa: BLE001
+            tried.append('%s:%s' % (name, str(exc)[:60]))
+            print('provider %s failed (%s), moving on' % (name, str(exc)[:120]))
+    raise SystemExit('every provider failed: ' + ' | '.join(tried))
 
 
 def validate(t, topic):
@@ -126,8 +168,7 @@ def validate(t, topic):
         if val not in ALLOWED_PRICES:
             errors.append('invented price: %s' % m.group(0).strip())
     for m in re.finditer(r'(\d+(?:\.\d+)?)\s*متر[^.]{0,12}?(?:للتر|للفرد|/ ?لتر)', norm):
-        val = float(m.group(1))
-        if val not in ALLOWED_COVERAGE:
+        if float(m.group(1)) not in ALLOWED_COVERAGE:
             errors.append('invented coverage: %s' % m.group(0).strip())
     if not any(x in text for x in ('hasba-dahan.html', 'hasba-taklifa.html', 'khidma.html')):
         errors.append('no link to the calculator or the order page')
@@ -142,14 +183,7 @@ def main():
         print('queue empty: every topic is published')
         return 0
     print('topic:', topic['slug'])
-    try:
-        page = call_model(topic)
-    except urllib.error.HTTPError as exc:  # noqa: BLE001
-        print('MODEL FAILED:', exc, exc.read()[:500])
-        return 1
-    except Exception as exc:  # noqa: BLE001
-        print('MODEL FAILED:', exc)
-        return 1
+    page = call_model(topic)
     page['slug'] = topic['slug']
     for k in ('title', 'desc', 'kicker', 'h1', 'lede', 'sections', 'cta_h', 'cta_p'):
         if not page.get(k):
