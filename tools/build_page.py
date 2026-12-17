@@ -11,7 +11,8 @@ import re
 SITE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MAIL = ('mailto:dahantash6ib@atomicmail.ai?subject='
         '%D8%B7%D9%84%D8%A8%20%D8%AD%D8%B3%D8%A7%D8%A8%20%D8%B4%D9%82%D8%A9')
-BASE = 'https://zadalmuslim-ci.github.io/dahan-tash6ib/'
+import seo
+BASE = seo.BASE
 
 HEAD = """<!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -124,14 +125,12 @@ def update_index(slug, title):
     return True
 
 
-def update_sitemap(slug):
-    p = os.path.join(SITE, 'sitemap.xml')
-    s = open(p, encoding='utf-8').read()
-    if '%s%s.html' % (BASE, slug) in s:
-        return False
-    s = s.replace('</urlset>', '  <url><loc>%s%s.html</loc><priority>0.6</priority></url>\n</urlset>'
-                  % (BASE, slug))
-    open(p, 'w', encoding='utf-8').write(s)
+def update_sitemap(slug=None):
+    """The sitemap is regenerated from the pages on disk, so it can never
+    drift from what is actually published."""
+    seo.write_sitemap()
+    seo.write_robots()
+    seo.add_canonicals()
     return True
 
 

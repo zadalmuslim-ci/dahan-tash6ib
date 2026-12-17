@@ -96,7 +96,7 @@ def call_openrouter(prompt, key):
                   'messages': [{'role': 'user', 'content': prompt}],
                   'temperature': 0.7, 'max_tokens': 1500},
                  {'Authorization': 'Bearer ' + key,
-                  'HTTP-Referer': 'https://zadalmuslim-ci.github.io/dahan-tash6ib/',
+                  'HTTP-Referer': bp.seo.BASE,
                   'X-Title': 'dahan-tash6ib'})
     return _parse(data['choices'][0]['message']['content'])
 

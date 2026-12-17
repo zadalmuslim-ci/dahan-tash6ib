@@ -43,3 +43,13 @@ jobs:
           fi
           git commit -m "article: $(date -u +%F)"
           git push
+
+      - name: Deploy the built site to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          rm -rf dist && mkdir dist
+          cp -r *.html assets robots.txt sitemap.xml dist/
+          ls dist | wc -l
+          npx --yes wrangler@4 pages deploy dist --project-name=dahan-tash6ib --branch=main --commit-dirty=true
