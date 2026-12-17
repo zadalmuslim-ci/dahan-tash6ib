@@ -1,0 +1,42 @@
+[
+ {
+  "slug": "dahan-el-qahira",
+  "name": "القاهرة"
+ },
+ {
+  "slug": "dahan-el-giza",
+  "name": "الجيزة"
+ },
+ {
+  "slug": "dahan-el-iskandariya",
+  "name": "الإسكندرية"
+ },
+ {
+  "slug": "dahan-el-mansoura",
+  "name": "المنصورة"
+ },
+ {
+  "slug": "dahan-el-zagazig",
+  "name": "الزقازيق"
+ },
+ {
+  "slug": "dahan-tanta",
+  "name": "طنطا"
+ },
+ {
+  "slug": "dahan-asyut",
+  "name": "أسيوط"
+ },
+ {
+  "slug": "dahan-borsaid",
+  "name": "بورسعيد"
+ },
+ {
+  "slug": "dahan-el-suwais",
+  "name": "السويس"
+ },
+ {
+  "slug": "dahan-el-mahalla",
+  "name": "المحلة الكبرى"
+ }
+]
