@@ -36,6 +36,7 @@ HEAD = """<!DOCTYPE html>
       <a href="moqarana.html">أنواع الدهان</a>
       <a href="as-ar.html">دليل الأسعار</a>
       <a href="khidma.html">اطلب خدمة</a>
+      <a href="services.html">الخدمات</a>
     </nav>
   </div>
 </header>
