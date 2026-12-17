@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://zadalmuslim-ci.github.io/dahan-tash6ib/sitemap.xml
