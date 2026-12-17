@@ -67,10 +67,12 @@ def call_model(topic):
         body = {'model': os.environ.get('MODEL_NAME', 'llama-3.3-70b-versatile'),
                 'messages': [{'role': 'user', 'content': prompt}], 'temperature': 0.7,
                 'response_format': {'type': 'json_object'}}
-    req = urllib.request.Request(url, data=json.dumps(body).encode(),
-                                 headers={'Content-Type': 'application/json',
-                                          'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) dahan-site/1.0',
-                                          'Accept': 'application/json'})
+    headers = {'Content-Type': 'application/json',
+               'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) dahan-site/1.0',
+               'Accept': 'application/json'}
+    if provider != 'gemini':
+        headers['Authorization'] = 'Bearer ' + key
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers)
     with urllib.request.urlopen(req, timeout=120) as r:
         data = json.load(r)
     if provider == 'gemini':
