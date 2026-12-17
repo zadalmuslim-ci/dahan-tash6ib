@@ -39,49 +39,57 @@
    "slug": "el-dahan-el-ghali",
    "title": "هل الدهان الغالي يستاهل؟ مقارنة باللتر",
    "question": "الدهان الغالي بيستاهل فرقه؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "هل الدهان الغالي يستاهل؟ مقارنة باللتر"
   },
   {
    "slug": "el-taqteer",
    "title": "تقطير الدهان: ليه بيحصل وإزاي يتصلح",
    "question": "إزاي أصلح تقطير الدهان؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "تقطير الدهان: ليه بيحصل وإزاي يتصلح"
   },
   {
    "slug": "el-shokook",
    "title": "شقوق الدهان: شق سطحي ولا مشكلة أساس",
    "question": "إزاي أفرق بين شق الدهان وشق المبنى؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "شقوق الدهان: شق سطحي ولا مشكلة أساس"
   },
   {
    "slug": "el-a3fan",
    "title": "العفن على الحوائط: السبب والحل الدائم",
    "question": "إزاي أمنع العفن على الحيطة؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "العفن على الحوائط: السبب والحل الدائم"
   },
   {
    "slug": "el-amlah",
    "title": "الأملاح البيضاء على الحوائط (النبور)",
    "question": "إيه الأملاح البيضاء اللي بتطلع على الحيطة؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "الأملاح البيضاء على الحوائط (النبور)"
   },
   {
    "slug": "el-asfarar",
    "title": "اصفرار الدهان الأبيض: أسبابه وعلاجه",
    "question": "ليه الدهان الأبيض بيصفر؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "اصفرار الدهان الأبيض: أسبابه وعلاجه"
   },
   {
    "slug": "el-khoshona",
    "title": "خشونة الدهان والحبيبات تحت الوش",
    "question": "ليه الدهان بيطلع خشن؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "خشونة الدهان والحبيبات تحت الوش"
   },
   {
    "slug": "dahan-nos-lame3",
    "title": "البلاستيك نصف اللامع: المكان اللي يستاهل فرق السعر",
    "question": "نصف لامع لمين؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "البلاستيك نصف اللامع: المكان اللي يستاهل فرق السعر"
   },
   {
    "slug": "dahan-zayti",

@@ -124,70 +124,70 @@
    "name": "بني سويف",
    "gov": "beni-suef",
    "tier": 1,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-fayoum",
    "name": "الفيوم",
    "gov": "fayoum",
    "tier": 1,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-minya",
    "name": "المنيا",
    "gov": "minya",
    "tier": 1,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-asyut",
    "name": "أسيوط",
    "gov": "asyut",
    "tier": 1,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-sohag",
    "name": "سوهاج",
    "gov": "sohag",
    "tier": 1,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-qena",
    "name": "قنا",
    "gov": "qena",
    "tier": 1,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-luxor",
    "name": "الأقصر",
    "gov": "luxor",
    "tier": 1,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-aswan",
    "name": "أسوان",
    "gov": "aswan",
    "tier": 1,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-kharga",
    "name": "الخارجة",
    "gov": "wadi-el-gedid",
    "tier": 1,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-marsa-matrouh",
    "name": "مرسى مطروح",
    "gov": "matrouh",
    "tier": 1,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-qahira-el-gedida",
