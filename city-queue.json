@@ -530,49 +530,49 @@
    "name": "أبو كبير",
    "gov": "sharqia",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-awlad-saqr",
    "name": "أولاد صقر",
    "gov": "sharqia",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-mashtoul-el-souq",
    "name": "مشتول السوق",
    "gov": "sharqia",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-husseiniya",
    "name": "الحسينية",
    "gov": "sharqia",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-ibrahimiya",
    "name": "الإبراهيمية",
    "gov": "sharqia",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-qrein",
    "name": "القرين",
    "gov": "sharqia",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-san-el-hagar",
    "name": "صان الحجر",
    "gov": "sharqia",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-mahalla",
@@ -586,35 +586,35 @@
    "name": "كفر الزيات",
    "gov": "gharbia",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-zefta",
    "name": "زفتى",
    "gov": "gharbia",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-santa",
    "name": "السنطة",
    "gov": "gharbia",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-basyoun",
    "name": "بسيون",
    "gov": "gharbia",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-samannoud",
    "name": "سمنود",
    "gov": "gharbia",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-qutour",
