@@ -621,84 +621,84 @@
    "name": "قطور",
    "gov": "gharbia",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-menouf",
    "name": "منوف",
    "gov": "monufia",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-sadat",
    "name": "السادات",
    "gov": "monufia",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-ashmoun",
    "name": "أشمون",
    "gov": "monufia",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-bagour",
    "name": "الباجور",
    "gov": "monufia",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-qweisna",
    "name": "قويسنا",
    "gov": "monufia",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-barakat-el-sabaa",
    "name": "بركة السبع",
    "gov": "monufia",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-tala",
    "name": "تلا",
    "gov": "monufia",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-shohada",
    "name": "الشهداء",
    "gov": "monufia",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-shubra-el-kheima",
    "name": "شبرا الخيمة",
    "gov": "qalyubia",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-qanater-el-kheiriya",
    "name": "القناطر الخيرية",
    "gov": "qalyubia",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-qalyub",
    "name": "قليوب",
    "gov": "qalyubia",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-khanka",
