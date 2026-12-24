@@ -789,84 +789,84 @@
    "name": "رأس البر",
    "gov": "damietta",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-fareskour",
    "name": "فارسكور",
    "gov": "damietta",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-kafr-saad",
    "name": "كفر سعد",
    "gov": "damietta",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-zarqa",
    "name": "الزرقا",
    "gov": "damietta",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-mit-abu-ghalib",
    "name": "ميت أبو غالب",
    "gov": "damietta",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-kafr-el-batikha",
    "name": "كفر البطيخ",
    "gov": "damietta",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-port-fouad",
    "name": "بورفؤاد",
    "gov": "borsaid",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-fayed",
    "name": "فايد",
    "gov": "ismailia",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-qantara-sharq",
    "name": "القنطرة شرق",
    "gov": "ismailia",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-qantara-gharb",
    "name": "القنطرة غرب",
    "gov": "ismailia",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-tel-el-kebir",
    "name": "التل الكبير",
    "gov": "ismailia",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-abu-suweir",
    "name": "أبو صوير",
    "gov": "ismailia",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-arbaeen",
