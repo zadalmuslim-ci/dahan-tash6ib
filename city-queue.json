@@ -873,84 +873,84 @@
    "name": "الأربعين",
    "gov": "suwais",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-ataqa",
    "name": "عتاقة",
    "gov": "suwais",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-faisal",
    "name": "فيصل",
    "gov": "suwais",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-safaga",
    "name": "سفاجا",
    "gov": "bahr-el-ahmar",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-quseir",
    "name": "القصير",
    "gov": "bahr-el-ahmar",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-marsa-alam",
    "name": "مرسى علم",
    "gov": "bahr-el-ahmar",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-ras-ghareb",
    "name": "رأس غارب",
    "gov": "bahr-el-ahmar",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-shalateen",
    "name": "شلاتين",
    "gov": "bahr-el-ahmar",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-beer-el-abd",
    "name": "بئر العبد",
    "gov": "shamal-sina",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-sheikh-zuweid",
    "name": "الشيخ زويد",
    "gov": "shamal-sina",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-rafah",
    "name": "رفح",
    "gov": "shamal-sina",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-hasana",
    "name": "الحسنة",
    "gov": "shamal-sina",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-nakhl",
