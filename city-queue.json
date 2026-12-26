@@ -957,84 +957,84 @@
    "name": "نخل",
    "gov": "shamal-sina",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-sharm-el-sheikh",
    "name": "شرم الشيخ",
    "gov": "ganub-sina",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-dahab",
    "name": "دهب",
    "gov": "ganub-sina",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-nuweiba",
    "name": "نويبع",
    "gov": "ganub-sina",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-saint-catherine",
    "name": "سانت كاترين",
    "gov": "ganub-sina",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-abu-rudeis",
    "name": "أبو رديس",
    "gov": "ganub-sina",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-ras-sedr",
    "name": "رأس سدر",
    "gov": "ganub-sina",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-wasta",
    "name": "الواسطى",
    "gov": "beni-suef",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-nasser",
    "name": "ناصر",
    "gov": "beni-suef",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-ihnasya",
    "name": "إهناسيا",
    "gov": "beni-suef",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-beba",
    "name": "ببا",
    "gov": "beni-suef",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-simsta",
    "name": "سمسطا",
    "gov": "beni-suef",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-fashn",
