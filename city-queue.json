@@ -1293,84 +1293,84 @@
    "name": "أبو تشت",
    "gov": "qena",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-waqf",
    "name": "الوقف",
    "gov": "qena",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-naqada",
    "name": "نقادة",
    "gov": "qena",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-esna",
    "name": "إسنا",
    "gov": "luxor",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-armant",
    "name": "أرمنت",
    "gov": "luxor",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-toud",
    "name": "الطود",
    "gov": "luxor",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-bayadiya",
    "name": "البياضية",
    "gov": "luxor",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-kom-ombo",
    "name": "كوم أمبو",
    "gov": "aswan",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-edfu",
    "name": "إدفو",
    "gov": "aswan",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-daraw",
    "name": "دراو",
    "gov": "aswan",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-nasr-el-nuba",
    "name": "نصر النوبة",
    "gov": "aswan",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-abu-simbel",
    "name": "أبو سمبل",
    "gov": "aswan",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-dakhla",
