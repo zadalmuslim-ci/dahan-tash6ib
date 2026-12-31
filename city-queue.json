@@ -1377,70 +1377,70 @@
    "name": "الداخلة",
    "gov": "wadi-el-gedid",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-farafra",
    "name": "الفرافرة",
    "gov": "wadi-el-gedid",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-paris",
    "name": "باريس",
    "gov": "wadi-el-gedid",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-balat",
    "name": "بلاط",
    "gov": "wadi-el-gedid",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-hammam",
    "name": "الحمام",
    "gov": "matrouh",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-alamein",
    "name": "العلمين",
    "gov": "matrouh",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-dabaa",
    "name": "الضبعة",
    "gov": "matrouh",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-siwa",
    "name": "سيوة",
    "gov": "matrouh",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-saloum",
    "name": "السلوم",
    "gov": "matrouh",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   },
   {
    "slug": "dahan-el-nagila",
    "name": "النجيلة",
    "gov": "matrouh",
    "tier": 2,
-   "status": "pending"
+   "status": "done"
   }
  ]
 }
