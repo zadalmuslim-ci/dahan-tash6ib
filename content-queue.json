@@ -500,7 +500,8 @@
    "slug": "dahan-el-ma3rad",
    "title": "دهان المعرض: الحيطة اللي بتعرض",
    "question": "دهان معرض إزاي؟",
-   "status": "pending"
+   "status": "done",
+   "published_title": "دهان المعرض: الحيطة اللي بتعرض"
   },
   {
    "slug": "dahan-el-kafe",
